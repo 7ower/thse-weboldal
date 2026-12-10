@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "active": true,
+      "title": "Főoldal",
+      "url": "index.html",
+      "highlight": false
+    },
+    {
+      "active": true,
+      "title": "Mérkőzések",
+      "url": "merkozesek.html",
+      "highlight": false
+    },
+    {
+      "active": true,
+      "title": "Csapatok",
+      "url": "csapatok.html",
+      "highlight": false
+    },
+    {
+      "active": true,
+      "title": "Hírek",
+      "url": "hirek.html",
+      "highlight": false
+    },
+    {
+      "active": true,
+      "title": "Egyesület",
+      "url": "egyesulet.html",
+      "highlight": false
+    },
+    {
+      "active": true,
+      "title": "Támogatás",
+      "url": "tamogatas.html",
+      "highlight": false
+    },
+    {
+      "active": true,
+      "title": "Kapcsolat",
+      "url": "kapcsolat.html",
+      "highlight": false
+    },
+    {
+      "active": true,
+      "title": "VI. Sportbál",
+      "url": "sportbal.html",
+      "highlight": true
+    }
+  ]
+}

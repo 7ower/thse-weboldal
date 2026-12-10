@@ -1,0 +1,128 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: hirek
+    label: Hírek és posztok
+    type: file
+    path: data/hirek.json
+    fields:
+      - name: posts
+        label: Bejegyzések
+        description: A legújabb dátumú hír kerül előre. A főoldalon a legfrissebb 3 jelenik meg.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date} – {title}'
+        fields:
+          - name: active
+            label: Megjelenik az oldalon
+            type: boolean
+            default: true
+          - name: title
+            label: Cím
+            type: string
+            required: true
+          - name: date
+            label: Dátum
+            type: date
+            required: true
+          - name: category
+            label: Kategória
+            type: select
+            default: Egyesület
+            options:
+              values: [Egyesület, Eredmények, Utánpótlás, Rendezvény, Sportbál]
+          - name: text
+            label: Szöveg
+            type: text
+            description: Üres sor = új bekezdés.
+          - name: image
+            label: Kép (nem kötelező)
+            type: image
+          - name: link
+            label: Link (nem kötelező)
+            type: string
+            description: Pl. sportbal.html vagy egy https://… cím.
+          - name: link_text
+            label: Link felirata
+            type: string
+            description: Ha üres, „Részletek →” vagy „Eredeti forrás ↗” lesz.
+
+  - name: kiemeles
+    label: Aktuális hírek (főoldali kiemelés)
+    type: file
+    path: data/kiemeles.json
+    fields:
+      - name: active
+        label: Megjelenik a főoldalon
+        type: boolean
+        default: true
+      - name: section_title
+        label: Szakasz címe
+        type: string
+        default: Aktuális hírek
+      - name: tag
+        label: Címke (kis felirat a cím felett)
+        type: string
+      - name: title
+        label: Cím
+        type: string
+        required: true
+      - name: text
+        label: Szöveg
+        type: text
+      - name: facts
+        label: Adatok (pl. Időpont, Helyszín, Belépő)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Megnevezés
+            type: string
+          - name: value
+            label: Érték
+            type: string
+      - name: button_text
+        label: Gomb felirata
+        type: string
+      - name: button_url
+        label: Gomb linkje
+        type: string
+        description: Pl. sportbal.html
+      - name: image
+        label: Kép
+        type: image
+
+  - name: menu
+    label: Menü (fülek)
+    type: file
+    path: data/menu.json
+    fields:
+      - name: items
+        label: Menüpontok
+        description: A sorrend húzással módosítható. A kikapcsolt menüpont eltűnik a menüből.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: active
+            label: Látszik a menüben
+            type: boolean
+            default: true
+          - name: title
+            label: Felirat
+            type: string
+            required: true
+          - name: url
+            label: Oldal
+            type: string
+            required: true
+          - name: highlight
+            label: Kiemelt (arany) gomb
+            type: boolean
+            default: false

@@ -1,0 +1,24 @@
+{
+  "active": true,
+  "section_title": "Aktuális hírek",
+  "tag": "Sportbál · 2027. február 6.",
+  "title": "VI. Taktaharkányi Sportbál",
+  "text": "Szeretettel várunk mindenkit a klub hagyományos báljára! Vacsora, tánc hajnalig, éjféli tombola – a zenéért Toronyai Csabi és Sarkady Péter felel.",
+  "facts": [
+    {
+      "label": "Időpont",
+      "value": "2027. február 6., szombat · kapunyitás 18:00"
+    },
+    {
+      "label": "Helyszín",
+      "value": "Apáczai Csere János Általános Iskola aulája"
+    },
+    {
+      "label": "Belépő",
+      "value": "10 000 Ft"
+    }
+  ],
+  "button_text": "Tovább a báli oldalra →",
+  "button_url": "sportbal.html",
+  "image": "assets/sportbal/cimer.png"
+}
