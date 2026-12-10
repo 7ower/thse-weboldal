@@ -127,6 +127,16 @@ content:
             type: boolean
             default: false
 
+  - name: beallitasok
+    label: Beállítások
+    type: file
+    path: data/beallitasok.json
+    fields:
+      - name: web3forms_access_key
+        label: Web3Forms hozzáférési kulcs (Access Key)
+        type: string
+        description: A kapcsolati űrlap ezzel küldi az üzeneteket. A kulcsot a web3forms.com e-mailben küldi el.
+
   # ---- Oldalak szerkesztése közvetlenül (HTML-kód) ----
   - name: oldal_fooldal
     label: "Oldal (HTML): Főoldal"

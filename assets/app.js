@@ -11,10 +11,17 @@ const form=document.querySelector('#message-form');if(form){form.querySelector('
 
 })();
 
-/* Kapcsolati űrlap – Netlify Forms, oldalon maradva */
+/* Kapcsolati űrlap – Web3Forms (a hozzáférési kulcs a data/beallitasok.json-ban, a Pages CMS „Beállítások” részén) */
 (()=>{const f=document.querySelector('#contact-form');if(!f)return;const st=document.querySelector('#contact-status');
-f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;const btn=f.querySelector('[type=submit]');btn.disabled=true;st.textContent='Küldés folyamatban…';
-try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw new Error(r.status);
+const keyP=fetch('data/beallitasok.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>(d&&d.web3forms_access_key||'').trim()).catch(()=>'');
+f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;const btn=f.querySelector('[type=submit]');
+const fd=new FormData(f);if(fd.get('botcheck'))return;
+btn.disabled=true;st.textContent='Küldés folyamatban…';
+try{const key=await keyP;if(!key)throw new Error('nokey');
+const body={access_key:key,subject:'Új üzenet a weboldalról – '+fd.get('tema'),from_name:'Taktaharkányi SE weboldal',
+'Téma':fd.get('tema'),'Név':fd.get('nev'),'Elérhetőség':fd.get('elerhetoseg'),'Üzenet':fd.get('uzenet')};
+const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||r.status);
 f.reset();st.textContent='Köszönjük! Az üzenetedet megkaptuk, hamarosan válaszolunk.';}
 catch(err){st.textContent='Az üzenetet most nem sikerült elküldeni. Kérjük, próbáld újra később, vagy írj nekünk a Facebook-oldalunkon.';}
 finally{btn.disabled=false;}});})();

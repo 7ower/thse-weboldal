@@ -43,9 +43,8 @@
 <div class="card">
 <h2>Írj nekünk</h2>
 <p>Kérdésed van az edzésekről, a mérkőzésekről, a támogatásról vagy a sportbálról? Küldd el üzenetedet, és hamarosan válaszolunk.</p>
-<form id="contact-form" class="stack" name="kapcsolat" method="POST" action="/koszonjuk.html" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="kapcsolat">
-<p class="sr"><label>Ezt a mezőt hagyd üresen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<form id="contact-form" class="stack" method="POST" action="#">
+<input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="topic">Téma</label><select id="topic" name="tema" required><option>Utánpótlás / edzés</option><option>Mérkőzés / sporttelep</option><option>Támogatás / együttműködés</option><option>Sportbál</option><option>Egyéb</option></select></div>
 <div class="field"><label for="name">Neved</label><input id="name" name="nev" type="text" required maxlength="120" autocomplete="name"></div>
 <div class="field"><label for="reply">E-mail címed vagy telefonszámod</label><input id="reply" name="elerhetoseg" type="text" required maxlength="160" autocomplete="email" aria-describedby="reply-help"><small id="reply-help">Ezen keresztül válaszolunk.</small></div>
