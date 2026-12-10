@@ -6,7 +6,6 @@
       "date": "2026-11-27",
       "category": "Egyesület",
       "text": "A klub hagyományos báljának időpontja 2027. február 6., szombat. Kapunyitás 18:00-kor az Apáczai Csere János Általános Iskola aulájában, a belépő 10 000 Ft. Minden részlet a báli oldalon.",
-      "image": "",
       "link": "sportbal.html",
       "link_text": "Részletek →"
     },
@@ -16,7 +15,6 @@
       "date": "2026-11-24",
       "category": "Eredmények",
       "text": "Lezárult az őszi idény: a pótmérkőzések után az éllovas Erdőhorváti 37, a THSE 31 ponttal áll, három ponttal a harmadik helyezett előtt.",
-      "image": "",
       "link": "https://www.boon.hu/helyi-sport/2026/11/bogacs-labdarugas-varmegyei-masodosztaly-potlas-siker",
       "link_text": "Eredeti forrás ↗"
     },
@@ -26,7 +24,6 @@
       "date": "2026-11-08",
       "category": "Eredmények",
       "text": "A THSE 1–0-ra nyert idegenben a 12. fordulóban.",
-      "image": "",
       "link": "https://adatbank.mlsz.hu/match/67/4/34086/12/2199774.html",
       "link_text": "Eredeti forrás ↗"
     },
@@ -36,7 +33,6 @@
       "date": "2026-11-01",
       "category": "Eredmények",
       "text": "A THSE 2–0-ra nyert az RSE II. Encs ellen a 11. fordulóban.",
-      "image": "",
       "link": "https://adatbank.mlsz.hu/match/67/4/34086/11/2199768.html",
       "link_text": "Eredeti forrás ↗"
     },
@@ -46,7 +42,6 @@
       "date": "2026-10-05",
       "category": "Eredmények",
       "text": "A Taktaharkány 4–2-re nyert idegenben a Tokaj FC ellen, kétgólos hátrányból fordítva. A félidőben 2–2 volt az állás. Gólszerzők: Vadász E. (2), Horváth B., Nyírcsák.",
-      "image": "",
       "link": "https://www.boon.hu/helyi-sport/2026/10/taktaharkany-labdarugas-varmegyei-masodosztaly-tokaj",
       "link_text": "Eredeti forrás ↗"
     },
@@ -56,7 +51,6 @@
       "date": "2026-09-13",
       "category": "Eredmények",
       "text": "A felnőttcsapat 8–1-es idegenbeli győzelmet szerzett a Garadna-Talentum SC ellen.",
-      "image": "",
       "link": "https://adatbank.mlsz.hu/match/67/4/34086/4/2199720.html",
       "link_text": "Eredeti forrás ↗"
     },
@@ -66,7 +60,6 @@
       "date": "2026-06-06",
       "category": "Eredmények",
       "text": "Az utolsó fordulóban győzelem Tiszaladányban, Vadász Elek mesterhármasával. A bajnokságot a Sárospatak nyerte, második az Erdőhorváti lett, a THSE 47 ponttal harmadik.",
-      "image": "",
       "link": "https://www.boon.hu/helyi-sport/2026/06/taktaharkany-labdarugas-varmegyei-masodosztaly-kelet-2",
       "link_text": "Eredeti forrás ↗"
     },
@@ -76,7 +69,6 @@
       "date": "2026-05-17",
       "category": "Eredmények",
       "text": "Vadász Elek hat gólt szerzett a hazai mérkőzésen, amelyet 150 néző látott.",
-      "image": "",
       "link": "https://www.boon.hu/helyi-sport/2026/05/pacin-labdarugas-varmebgyei-masodosztaly-kelet-csoport",
       "link_text": "Eredeti forrás ↗"
     },
@@ -86,7 +78,6 @@
       "date": "2026-04-19",
       "category": "Eredmények",
       "text": "A THSE 7–1-re verte a Pálháza FC-t a 19. fordulóban, 150 néző előtt.",
-      "image": "",
       "link": "https://www.boon.hu/helyi-sport/2026/04/sarospatak-foci-varmegyei-masodosztaly-kelet-csoport",
       "link_text": "Eredeti forrás ↗"
     },
@@ -96,7 +87,6 @@
       "date": "2025-06-18",
       "category": "Egyesület",
       "text": "A 2024/25-ös idény beszámolója a felnőtt- és utánpótláscsapatok munkáját, valamint a műfüves pálya fejlesztését is bemutatja.",
-      "image": "",
       "link": "https://www.taktaharkany.hu/kozerdeku/tevekenyseg/testuleti/2025/0623/0623_jkv.pdf",
       "link_text": "Eredeti forrás ↗"
     },
@@ -106,9 +96,15 @@
       "date": "2025-05-14",
       "category": "Eredmények",
       "text": "A BOON beszámolója szerint Horváth Gergő kilenc találatot szerzett a Karcsa elleni mérkőzésen.",
-      "image": "",
       "link": "https://www.boon.hu/helyi-sport/2025/05/taktaharkany-karcsa-labdarugas",
       "link_text": "Eredeti forrás ↗"
+    },
+    {
+      "active": true,
+      "title": "Teszt hír",
+      "date": "2026-12-10",
+      "category": "Egyesület",
+      "text": "tesztelés"
     }
   ]
 }
