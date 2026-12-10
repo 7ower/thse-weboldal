@@ -14,3 +14,4 @@
 @media(max-width:680px){.balcard{grid-template-columns:1fr}.balcard-art{order:-1}.balcard-art img{max-width:160px}.balfacts div{grid-template-columns:1fr;gap:0}.nav a.navbal{grid-column:1/-1;justify-content:center;margin:0}}
 .cardimg{width:calc(100% + 2*clamp(1.15rem,2.5vw,1.8rem));max-width:none;margin:calc(-1*clamp(1.15rem,2.5vw,1.8rem)) calc(-1*clamp(1.15rem,2.5vw,1.8rem)) 1rem;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius) var(--radius) 0 0}
 .card{overflow:hidden}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:600}.check input{width:auto;min-height:0;margin-top:.35rem}

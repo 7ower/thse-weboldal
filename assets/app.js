@@ -10,3 +10,11 @@ if(filter||search){filter?.addEventListener('change',update);search?.addEventLis
 const form=document.querySelector('#message-form');if(form){form.querySelector('[type=submit]').disabled=false;const output=document.querySelector('#message-output'),status=document.querySelector('#message-status'),copy=document.querySelector('#copy-message');form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const message=String(data.get('message')).trim();if(message.length<10){status.textContent='Legalább 10 karakteres üzenetet írj.';return;}output.value='Tisztelt Taktaharkányi Sportegyesület!\n\nTéma: '+data.get('topic')+'\n\n'+message+'\n\nÜdvözlettel';output.hidden=false;copy.hidden=false;status.textContent='Az üzenet elkészült helyben; még nincs elküldve.';output.focus();});copy.addEventListener('click',async()=>{try{if(!navigator.clipboard)throw Error('clipboard');await navigator.clipboard.writeText(output.value);status.textContent='Az üzenet a vágólapra került. Még nincs elküldve.';}catch{output.focus();output.select();status.textContent='Automatikus másolás nem érhető el. Másold ki a kijelölt szöveget.';}});}
 
 })();
+
+/* Kapcsolati űrlap – Netlify Forms, oldalon maradva */
+(()=>{const f=document.querySelector('#contact-form');if(!f)return;const st=document.querySelector('#contact-status');
+f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;const btn=f.querySelector('[type=submit]');btn.disabled=true;st.textContent='Küldés folyamatban…';
+try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw new Error(r.status);
+f.reset();st.textContent='Köszönjük! Az üzenetedet megkaptuk, hamarosan válaszolunk.';}
+catch(err){st.textContent='Az üzenetet most nem sikerült elküldeni. Kérjük, próbáld újra később, vagy írj nekünk a Facebook-oldalunkon.';}
+finally{btn.disabled=false;}});})();
