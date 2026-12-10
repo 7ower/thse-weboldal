@@ -126,3 +126,60 @@ content:
             label: Kiemelt (arany) gomb
             type: boolean
             default: false
+
+  # ---- Oldalak szerkesztése közvetlenül (HTML-kód) ----
+  - name: oldal_fooldal
+    label: "Oldal (HTML): Főoldal"
+    type: file
+    path: index.html
+    format: code
+  - name: oldal_merkozesek
+    label: "Oldal (HTML): Mérkőzések"
+    type: file
+    path: merkozesek.html
+    format: code
+  - name: oldal_csapatok
+    label: "Oldal (HTML): Csapatok"
+    type: file
+    path: csapatok.html
+    format: code
+  - name: oldal_hirek
+    label: "Oldal (HTML): Hírek"
+    type: file
+    path: hirek.html
+    format: code
+  - name: oldal_egyesulet
+    label: "Oldal (HTML): Egyesület"
+    type: file
+    path: egyesulet.html
+    format: code
+  - name: oldal_tamogatas
+    label: "Oldal (HTML): Támogatás"
+    type: file
+    path: tamogatas.html
+    format: code
+  - name: oldal_kapcsolat
+    label: "Oldal (HTML): Kapcsolat"
+    type: file
+    path: kapcsolat.html
+    format: code
+  - name: oldal_sportbal
+    label: "Oldal (HTML): Sportbál"
+    type: file
+    path: sportbal.html
+    format: code
+  - name: oldal_adatvedelem
+    label: "Oldal (HTML): Adatvédelem"
+    type: file
+    path: adatvedelem.html
+    format: code
+  - name: oldal_404
+    label: "Oldal (HTML): 404 hibaoldal"
+    type: file
+    path: 404.html
+    format: code
+  - name: stilus
+    label: "Megjelenés (CSS)"
+    type: file
+    path: assets/style.css
+    format: code
