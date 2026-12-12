@@ -20,7 +20,7 @@
 </div>
 <header class="sitehead">
 <div class="wrap navwrap"><a class="brand" href="index.html"><img src="assets/club-icon.png" width="53" height="53" alt=""><span>TAKTAHARKÁNYI SE<span>SPORT · KÖZÖSSÉG</span></span></a><button type="button" class="menu" aria-expanded="false" aria-controls="main-nav">Menü ☰</button>
-<nav class="nav" id="main-nav" aria-label="Fő navigáció"><a href="index.html">Főoldal</a><a href="merkozesek.html">Mérkőzések</a><a href="csapatok.html">Csapatok</a><a href="hirek.html">Hírek</a><a href="egyesulet.html">Egyesület</a><a href="tamogatas.html">Támogatás</a><a href="kapcsolat.html" aria-current="page">Kapcsolat</a><a href="sportbal.html" class="navbal">VI. Sportbál</a></nav>
+<nav class="nav" id="main-nav" aria-label="Fő navigáció"><a href="index.html">Főoldal</a><a href="merkozesek.html">Mérkőzések</a><a href="csapatok.html">Csapatok</a><a href="hirek.html">Hírek</a><a href="egyesulet.html">Egyesület</a><a href="tamogatas.html">Támogatás</a><a href="kapcsolat.html" aria-current="page">Kapcsolat</a></nav>
 </div>
 </header>
 <main id="main">
@@ -42,10 +42,10 @@
 </div>
 <div class="card">
 <h2>Írj nekünk</h2>
-<p>Kérdésed van az edzésekről, a mérkőzésekről, a támogatásról vagy a sportbálról? Küldd el üzenetedet, és hamarosan válaszolunk.</p>
+<p>Kérdésed van az edzésekről, a mérkőzésekről, a támogatásról vagy a klub rendezvényeiről? Küldd el üzenetedet, és hamarosan válaszolunk.</p>
 <form id="contact-form" class="stack" method="POST" action="#">
 <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="field"><label for="topic">Téma</label><select id="topic" name="tema" required><option>Utánpótlás / edzés</option><option>Mérkőzés / sporttelep</option><option>Támogatás / együttműködés</option><option>Sportbál</option><option>Egyéb</option></select></div>
+<div class="field"><label for="topic">Téma</label><select id="topic" name="tema" required><option>Utánpótlás / edzés</option><option>Mérkőzés / sporttelep</option><option>Támogatás / együttműködés</option><option data-menu-link="sportbal.html" hidden disabled>Sportbál</option><option>Egyéb</option></select></div>
 <div class="field"><label for="name">Neved</label><input id="name" name="nev" type="text" required maxlength="120" autocomplete="name"></div>
 <div class="field"><label for="reply">E-mail címed vagy telefonszámod</label><input id="reply" name="elerhetoseg" type="text" required maxlength="160" autocomplete="email" aria-describedby="reply-help"><small id="reply-help">Ezen keresztül válaszolunk.</small></div>
 <div class="field"><label for="message">Üzenet</label><textarea id="message" name="uzenet" required minlength="10" maxlength="2000" placeholder="Miben segíthetünk?"></textarea></div>
@@ -90,7 +90,7 @@
 </div>
 <div>
 <h2>Gyorslinkek</h2>
-<a href="merkozesek.html" class="">Mérkőzések és tabella</a><br><a href="csapatok.html" class="">Utánpótlás</a><br><a href="tamogatas.html" class="">TAO és támogatás</a><br><a href="sportbal.html" class="" data-menu-link="sportbal.html">VI. Sportbál – 2027. február 6.</a></div>
+<a href="merkozesek.html" class="">Mérkőzések és tabella</a><br><a href="csapatok.html" class="">Utánpótlás</a><br><a href="tamogatas.html" class="">TAO és támogatás</a><span data-menu-link="sportbal.html" hidden><br><a href="sportbal.html" class="">VI. Sportbál – 2027. február 6.</a></span></div>
 <div>
 <h2>Információ</h2>
 <a href="kapcsolat.html" class="">Kapcsolat</a><br><a href="https://adatbank.mlsz.hu/club/67/4/34086/12/329703.html" class="">MLSZ Adatbank ↗</a><br><a href="adatvedelem.html" class="">Adatvédelem és források</a><br><button type="button" class="linkbtn" data-consent-open>Süti-beállítások</button></div>

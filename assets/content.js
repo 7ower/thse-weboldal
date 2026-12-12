@@ -38,13 +38,14 @@
         return '<a href="' + esc(it.url) + '"' + cls + cur + ext + '>' + esc(it.title) + '</a>';
       }).join('');
     }
-    // lábléc-linkek elrejtése, ha a hozzájuk tartozó menüpont ki van kapcsolva
-    var off = items.filter(function (it) { return it.active === false; }).map(function (it) { return it.url; });
-    document.querySelectorAll('[data-menu-link]').forEach(function (a) {
-      var hide = off.indexOf(a.getAttribute('data-menu-link')) !== -1;
-      a.hidden = hide;
-      var br = a.nextElementSibling;
-      if (br && br.tagName === 'BR') br.hidden = hide;
+    // menüponthoz kötött elemek (lábléc-link, kártyák, űrlap-opciók): csak akkor látszanak, ha a menüpont aktív
+    document.querySelectorAll('[data-menu-link]').forEach(function (el) {
+      var url = el.getAttribute('data-menu-link');
+      var it = items.filter(function (x) { return x.url === url; })[0];
+      var on = !!(it && it.active !== false);
+      if (on) { el.hidden = false; if ('disabled' in el) el.disabled = false; }
+      else if (el.tagName === 'OPTION') { el.remove(); }
+      else { el.hidden = true; }
     });
   }
 
