@@ -112,16 +112,32 @@
 
   function renderOverview(box, d, ms) {
     var st = summary(ms), nx = nextMatch(ms);
+    var rows = (d.tabella && d.tabella.sorok) || [], pos = -1;
+    rows.forEach(function (r, k) { if (r.csapat === T) pos = k; });
+    var pts = pos >= 0 ? rows[pos].p : st.gy * 3 + st.d;
+    var pct = function (n) { return st.m ? (n / st.m * 100).toFixed(1) : 0; };
+    var gd = st.lg - st.kg;
+    var nextHtml = nx
+      ? '<div class="ov-label">Következő mérkőzés</div>' +
+        '<div class="ov-nx-date"><b>' + fmtShort(nx.datum) + '</b><span>' + (NAP[dateObj(nx.datum).getDay()]) + (nx.ido ? ' · ' + esc(nx.ido) : '') + '</span></div>' +
+        '<div class="ov-nx-teams"><span class="' + (nx.hazai === T ? 'us' : '') + '">' + esc(nx.hazai) + '</span><i>vs</i><span class="' + (nx.vendeg === T ? 'us' : '') + '">' + esc(nx.vendeg) + '</span></div>' +
+        '<div class="ov-nx-meta"><span>' + nx.fordulo + '. forduló</span><span>' + (home(nx) ? 'Hazai pálya' : 'Idegenben') + '</span>' + (nx.helyszin ? '<span>' + esc(nx.helyszin) + '</span>' : '') + '</div>' +
+        '<a class="ov-nx-link" href="#fordulo-' + nx.fordulo + '">Mérkőzés adatlapja →</a>'
+      : '<div class="ov-label">Idény vége</div><p>Az idény összes mérkőzése lejátszva.</p>';
+    var max = st.scorers.length ? st.scorers[0][1] : 1;
     box.innerHTML =
-      '<div class="ov-grid">' +
-      '<div class="ov-card ov-next">' + (nx ? '<div class="eyebrow">Következő mérkőzés</div><div class="match">' + team(nx.hazai) + '<span class="score upcoming">' + esc(nx.ido || '–') + '</span>' + team(nx.vendeg) + '</div>' +
-        '<p class="small">' + fmtLong(nx.datum) + ' · ' + nx.fordulo + '. forduló' + (nx.helyszin ? ' · ' + esc(nx.helyszin) : '') + '</p><a class="cardlink" href="#fordulo-' + nx.fordulo + '">Részletek →</a>'
-        : '<div class="eyebrow">Idény vége</div><p>Az idény összes mérkőzése lejátszva.</p>') + '</div>' +
-      '<div class="ov-card"><div class="eyebrow">Mérleg</div><div class="ov-stats">' +
-        '<div><b>' + st.m + '</b><span>meccs</span></div><div><b>' + st.gy + '</b><span>győzelem</span></div><div><b>' + st.d + '</b><span>döntetlen</span></div><div><b>' + st.v + '</b><span>vereség</span></div>' +
-        '<div><b>' + st.lg + '–' + st.kg + '</b><span>gólarány</span></div></div>' +
-        '<div class="ov-form"><span class="small">Forma:</span> ' + form(ms) + '</div></div>' +
-      '<div class="ov-card"><div class="eyebrow">Góllövőlista</div>' + (st.scorers.length ? '<ol class="scorers">' + st.scorers.slice(0, 6).map(function (s) { return '<li><span>' + esc(s[0]) + '</span><b>' + s[1] + '</b></li>'; }).join('') + '</ol>' : '<p class="small">Még nincs adat.</p>') + '</div>' +
+      '<div class="ov">' +
+      '<article class="ov-panel ov-next">' + nextHtml + '</article>' +
+      '<article class="ov-panel ov-record"><div class="ov-head"><div class="ov-label">Idénymérleg</div>' + (pos >= 0 ? '<span class="ov-pos">' + (pos + 1) + '. hely</span>' : '') + '</div>' +
+        '<div class="ov-points"><b>' + pts + '</b><span>pont<br>' + st.m + ' mérkőzésből</span></div>' +
+        '<div class="ov-wdl"><div class="gy"><b>' + st.gy + '</b><span>győzelem</span></div><div class="d"><b>' + st.d + '</b><span>döntetlen</span></div><div class="v"><b>' + st.v + '</b><span>vereség</span></div></div>' +
+        '<div class="ov-bar" role="img" aria-label="' + st.gy + ' győzelem, ' + st.d + ' döntetlen, ' + st.v + ' vereség"><i class="gy" style="width:' + pct(st.gy) + '%"></i><i class="d" style="width:' + pct(st.d) + '%"></i><i class="v" style="width:' + pct(st.v) + '%"></i></div>' +
+        '<div class="ov-goals"><div><b>' + st.lg + '</b><span>lőtt gól</span></div><div><b>' + st.kg + '</b><span>kapott gól</span></div><div><b>' + (gd > 0 ? '+' : '') + gd + '</b><span>gólkülönbség</span></div></div>' +
+        '<div class="ov-form"><span>Utolsó 5</span><div>' + form(ms) + '</div></div></article>' +
+      '<article class="ov-panel ov-scorers"><div class="ov-head"><div class="ov-label">Góllövőlista</div><span class="ov-pos">' + st.lg + ' gól</span></div>' +
+        (st.scorers.length ? '<ol class="scorers">' + st.scorers.slice(0, 6).map(function (s, i) {
+          return '<li' + (i === 0 ? ' class="top"' : '') + '><span class="sc-rank">' + (i + 1) + '</span><span class="sc-name">' + esc(s[0]) + '<i style="width:' + (s[1] / max * 100).toFixed(0) + '%"></i></span><b>' + s[1] + '</b></li>';
+        }).join('') + '</ol>' : '<p class="small">Még nincs adat.</p>') + '</article>' +
       '</div>';
   }
 
