@@ -272,8 +272,8 @@ background:radial-gradient(60% 75% at 74% 42%,#d11a24 0,#a3101a 30%,transparent 
 .sitehead{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#33060c,#250409);border:0;box-shadow:0 10px 30px #1a02054d}
 .sitehead:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--g-lo) 12%,var(--g-hi) 50%,var(--g-lo) 88%,transparent);opacity:.85}
 .sitehead .navwrap{min-height:78px;gap:2rem;transition:min-height .25s}
-.sitehead .brand{position:relative;align-self:stretch;display:flex;align-items:center;gap:.85rem;color:#fff;text-decoration:none}
-.sitehead .brand img{width:78px;height:78px;border-radius:0;object-fit:contain;margin:14px 0 -36px;align-self:flex-start;filter:drop-shadow(0 6px 10px #1a0205b3);transition:width .25s,height .25s,margin .25s}
+.sitehead .brand{position:relative;align-self:center;display:flex;align-items:center;gap:.85rem;color:#fff;text-decoration:none}
+.sitehead .brand img{width:58px;height:58px;border-radius:0;object-fit:contain;margin:0;align-self:center;position:relative;z-index:1;filter:drop-shadow(0 3px 6px #12010380);transition:width .25s,height .25s,margin .25s}
 .sitehead .brand:hover img{transform:rotate(-4deg)}.sitehead .brand img{transition:width .25s,height .25s,margin .25s,transform .3s}
 .brand-name{display:flex;flex-direction:column;font-family:var(--cond);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.02em;font-size:1.5rem}
 .brand-name small{font-size:.72rem;font-weight:600;letter-spacing:.32em;color:var(--g-mid);margin-top:.28rem;font-family:var(--cond)}
@@ -287,7 +287,7 @@ background:radial-gradient(60% 75% at 74% 42%,#d11a24 0,#a3101a 30%,transparent 
 .sitehead .nav a.navbal:after{display:none}.sitehead .nav a.navbal:hover{background:linear-gradient(180deg,#fff0a8,#ffd43b);color:#3a0a0f}
 .sitehead .nav a.navbal[aria-current=page]{color:#3a0a0f}
 @keyframes navpulse{70%{box-shadow:0 0 0 7px #a3101a00}100%{box-shadow:0 0 0 0 #a3101a00}}
-.sitehead.scrolled .navwrap{min-height:62px}.sitehead.scrolled .brand img{width:48px;height:48px;margin:7px 0 -8px}
+.sitehead.scrolled .navwrap{min-height:62px}.sitehead.scrolled .brand img{width:46px;height:46px;margin:0}
 .sitehead .menu{background:transparent;color:#fff;border:1px solid #ffffff38;border-radius:4px;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;gap:.55rem}
 .sitehead .menu:before{content:"";width:16px;height:10px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
 @media(max-width:1240px){.sitehead .nav a{padding:.7rem .55rem;letter-spacing:.05em}.sitehead .nav a:after{left:.55rem;right:.55rem}}
