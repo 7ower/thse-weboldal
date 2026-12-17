@@ -93,7 +93,7 @@
       html += '</div>';
     }
     if (!res) html += '<p class="small">A mérkőzés még nem került lejátszásra. Az időpont változhat.</p>';
-    if (!single) html += '<div class="md-actions"><a class="button md-open" href="' + matchUrl(m) + '"' + tgt(m) + '>' + (isExt(m) ? 'Mérkőzés az MLSZ adatbankban ↗' : 'Mérkőzés oldala →') + '</a><button type="button" class="linkbtn" data-copy="' + matchUrl(m) + '">Link másolása</button><span class="small" data-copied aria-live="polite"></span></div>';
+    if (!single) html += '<div class="md-actions"><a class="button md-open" href="' + matchUrl(m) + '"' + tgt(m) + '>' + (isExt(m) ? 'Mérkőzés az MLSZ adatbankban ↗' : 'Mérkőzés oldala →') + '</a><button type="button" class="linkbtn" data-copy="' + matchUrl(m) + '">Link másolása</button>' + calButton(m) + '<span class="small" data-copied aria-live="polite"></span></div>';
     return html + '</div>';
   }
 
@@ -141,7 +141,7 @@
         '<div class="ov-nx-date"><b>' + fmtShort(nx.datum) + '</b><span>' + (NAP[dateObj(nx.datum).getDay()]) + (nx.ido ? ' · ' + esc(nx.ido) : '') + '</span></div>' +
         '<div class="ov-nx-teams"><span class="' + (nx.hazai === T ? 'us' : '') + '">' + esc(nx.hazai) + '</span><i>vs</i><span class="' + (nx.vendeg === T ? 'us' : '') + '">' + esc(nx.vendeg) + '</span></div>' +
         '<div class="ov-nx-meta"><span>' + nx.fordulo + '. forduló</span><span>' + (home(nx) ? 'Hazai pálya' : 'Idegenben') + '</span>' + (nx.helyszin ? '<span>' + esc(nx.helyszin) + '</span>' : '') + '</div>' +
-        '<a class="ov-nx-link" href="' + matchUrl(nx) + '"' + tgt(nx) + '>' + (isExt(nx) ? 'Mérkőzés az MLSZ adatbankban ↗' : 'Mérkőzés adatlapja →') + '</a>'
+        '<div class="ov-nx-actions"><a class="ov-nx-link" href="' + matchUrl(nx) + '"' + tgt(nx) + '>' + (isExt(nx) ? 'Mérkőzés az MLSZ adatbankban ↗' : 'Mérkőzés adatlapja →') + '</a>' + calButton(nx, 'ov-nx-cal') + '</div>'
       : '<div class="ov-label">Idény vége</div><p>Az idény összes mérkőzése lejátszva.</p>';
     var max = st.scorers.length ? st.scorers[0][1] : 1;
     var lp = showLatest(ms) ? lastPlayed(ms) : null, spot = '';
@@ -227,15 +227,69 @@
     el.open = true; el.scrollIntoView({ block: 'start' });
     el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1600);
   }
+  var canShare = !!navigator.share && window.matchMedia && matchMedia('(pointer: coarse)').matches;
   function setupCopy(root) {
+    if (canShare) root.querySelectorAll('[data-copy]').forEach(function (b) { b.textContent = 'Megosztás'; });
     root.addEventListener('click', function (e) {
       var a = e.target.closest('[data-copy]'); if (!a) return;
       e.preventDefault();
       var url = new URL(a.getAttribute('data-copy'), location.href).href;
+      if (canShare) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
       var out = a.parentNode.querySelector('[data-copied]');
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { out.textContent = 'Link másolva.'; }, function () { out.textContent = url; });
     });
   }
+
+  /* ---------- Naptárba (.ics, Androidon Google Naptár) ---------- */
+  function calTimes(m) {
+    var p = parts(m.datum), t = String(m.ido || '').match(/^(\d{1,2}):(\d{2})/);
+    if (!p) return null;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var f = function (o) { return o.getFullYear() + pad(o.getMonth() + 1) + pad(o.getDate()) + 'T' + pad(o.getHours()) + pad(o.getMinutes()) + '00'; };
+    if (!t) return { start: f(new Date(p[0], p[1] - 1, p[2])).slice(0, 8), end: f(new Date(p[0], p[1] - 1, p[2] + 1)).slice(0, 8), allDay: true };
+    var start = new Date(p[0], p[1] - 1, p[2], +t[1], +t[2]);
+    return { start: f(start), end: f(new Date(p[0], p[1] - 1, p[2], +t[1] + 2, +t[2])), allDay: false };
+  }
+  function calButton(m, cls) {
+    if (score(m) || !calTimes(m)) return '';
+    return '<button type="button" class="' + (cls || 'linkbtn') + '" data-cal="' + m.fordulo + '">Naptárba</button>';
+  }
+  function addToCalendar(m) {
+    var c = calTimes(m);
+    var title = m.hazai + ' – ' + m.vendeg, loc = m.helyszin || '';
+    var desc = m.fordulo + '. forduló' + (m.megjegyzes ? '. ' + m.megjegyzes : '') + '\n' + new URL('merkozesek.html#fordulo-' + m.fordulo, location.href).href;
+    if (/Android/i.test(navigator.userAgent)) {
+      window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + c.start + '/' + c.end +
+        (c.allDay ? '' : '&ctz=Europe/Budapest') + '&details=' + encodeURIComponent(desc) + '&location=' + encodeURIComponent(loc), '_blank', 'noopener');
+      return;
+    }
+    var e = function (v) { return String(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); };
+    var dt = function (k, v) { return c.allDay ? k + ';VALUE=DATE:' + v : k + ';TZID=Europe/Budapest:' + v; };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//THSE//taktaharkanyise.hu//HU', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VTIMEZONE', 'TZID:Europe/Budapest',
+      'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'TZNAME:CEST', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+      'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'TZNAME:CET', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD',
+      'END:VTIMEZONE',
+      'BEGIN:VEVENT', 'UID:thse-' + m.datum + '-' + m.fordulo + '@taktaharkanyise.hu',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''),
+      dt('DTSTART', c.start), dt('DTEND', c.end),
+      'SUMMARY:' + e(title), 'DESCRIPTION:' + e(desc), 'LOCATION:' + e(loc),
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e(title), 'TRIGGER:-PT2H', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    var url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    var a = document.createElement('a'); a.href = url; a.download = 'thse-' + m.fordulo + '-fordulo.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function setupCalendar(ms) {
+    if (setupCalendar.done) return; setupCalendar.done = true;
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-cal]'); if (!b) return;
+      var n = +b.getAttribute('data-cal'), m = ms.filter(function (x) { return x.fordulo === n; })[0];
+      if (m) { ev.preventDefault(); addToCalendar(m); }
+    });
+  }
+
 
   /* ---------- Egy mérkőzés saját oldala (merkozes.html?fordulo=N) ---------- */
   function renderSingle(box, d, ms) {
@@ -255,7 +309,7 @@
     var prev = sorted[i - 1], next = sorted[i + 1];
     var nav = function (x, lbl, cls) { return x ? '<a class="mh-nav ' + cls + '" href="' + matchUrl(x) + '"' + tgt(x) + '><span>' + lbl + ' · ' + x.fordulo + '. forduló</span><b>' + esc(x.hazai + ' – ' + x.vendeg) + (score(x) ? ' ' + score(x).join('–') : '') + '</b></a>' : '<span></span>'; };
     box.innerHTML = '<div class="single">' + details(m, true) + '</div>' +
-      '<div class="md-actions single-actions"><button type="button" class="button outline dark" data-copy="' + matchUrl(m) + '">Link másolása</button><span class="small" data-copied aria-live="polite"></span><a class="cardlink" href="merkozesek.html">Összes mérkőzés →</a></div>' +
+      '<div class="md-actions single-actions">' + calButton(m, 'button') + '<button type="button" class="button outline dark" data-copy="' + matchUrl(m) + '">Link másolása</button><span class="small" data-copied aria-live="polite"></span><a class="cardlink" href="merkozesek.html">Összes mérkőzés →</a></div>' +
       '<nav class="mh-navs" aria-label="Szomszédos mérkőzések">' + nav(prev, '← Előző', 'prev') + nav(next, 'Következő →', 'next') + '</nav>';
     setupCopy(box);
   }
@@ -284,7 +338,7 @@
       '<p class="hx-next-teams"><b class="' + (home(nx) ? 'us' : '') + '">' + esc(nx.hazai) + '</b><i>vs</i><b class="' + (home(nx) ? '' : 'us') + '">' + esc(nx.vendeg) + '</b></p>' +
       '<p class="hx-next-when">' + fmtLong(nx.datum) + (nx.ido ? ' · ' + esc(nx.ido) : '') + '</p>' +
       '<p class="hx-next-meta">' + nx.fordulo + '. forduló · ' + (home(nx) ? 'Hazai pálya' : 'Idegenben') + (nx.helyszin ? ' · ' + esc(nx.helyszin) : '') + '</p>' +
-      '<a class="hx-next-link" href="' + matchUrl(nx) + '"' + tgt(nx) + '>Mérkőzés adatlapja' + (isExt(nx) ? ' ↗' : '') + '</a>';
+      '<div class="hx-next-links"><a class="hx-next-link" href="' + matchUrl(nx) + '"' + tgt(nx) + '>Mérkőzés adatlapja' + (isExt(nx) ? ' ↗' : '') + '</a>' + calButton(nx, 'hx-next-link hx-cal') + '</div>';
   }
   function renderMiniTable(box, d) {
     var t = d.tabella || {}, rows = t.sorok || [];
@@ -313,6 +367,7 @@
     if (!list && !recent && !stat && !next && !single) return;
     fetch('data/merkozesek.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       var ms = d.merkozesek || [];
+      setupCalendar(ms);
       if (list) {
         var ov = document.querySelector('[data-overview]'), tb = document.querySelector('[data-table]');
         if (ov) renderOverview(ov, d, ms);
