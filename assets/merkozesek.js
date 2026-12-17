@@ -225,12 +225,39 @@
   function renderRecent(box, ms) {
     var n = parseInt(box.getAttribute('data-recent'), 10) || 3;
     var list = ms.filter(score).sort(function (a, b) { return b.datum.localeCompare(a.datum); }).slice(0, n);
-    box.innerHTML = list.map(function (m) {
-      var s = score(m), r = result(m);
-      return '<article class="card"><div class="matchmeta small"><span>' + fmtShort(m.datum) + ' · ' + m.fordulo + '. forduló</span><span>' + (home(m) ? 'Hazai' : 'Idegenbeli') + '</span></div>' +
-        '<div class="match">' + team(m.hazai) + '<span class="score">' + s[0] + '–' + s[1] + '</span>' + team(m.vendeg) + '</div>' +
-        '<div class="matchmeta"><span class="rbadge ' + r.r + '">' + RSHORT[r.r] + '</span><a href="merkozesek.html#fordulo-' + m.fordulo + '" class="cardlink">Részletek →</a></div></article>';
-    }).join('');
+    box.innerHTML = '<ol class="rs">' + list.map(function (m) {
+      var s = score(m), r = result(m), p = parts(m.datum);
+      return '<li><a class="rs-row ' + r.r + '" href="merkozesek.html#fordulo-' + m.fordulo + '">' +
+        '<span class="rs-date"><b>' + p[2] + '</b>' + HONAP[p[1] - 1] + '</span>' +
+        '<span class="rs-teams"><span class="' + (home(m) ? 'us' : '') + '">' + esc(m.hazai) + '</span><span class="' + (home(m) ? '' : 'us') + '">' + esc(m.vendeg) + '</span></span>' +
+        '<span class="rs-score"><span>' + s[0] + '</span><span>' + s[1] + '</span></span>' +
+        '<span class="rs-res" title="' + RLABEL[r.r] + '">' + RSHORT[r.r] + '</span>' +
+        '<span class="rs-meta">' + m.fordulo + '. ford. · ' + (home(m) ? 'hazai' : 'idegen') + '</span></a></li>';
+    }).join('') + '</ol>';
+  }
+  function renderNext(box, ms) {
+    var nx = nextMatch(ms);
+    if (!nx) { box.innerHTML = '<p class="hx-label">Idény vége</p><p class="hx-next-when">Az idény összes mérkőzése lejátszva.</p><a class="hx-next-link" href="merkozesek.html">Eredmények</a>'; return; }
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((dateObj(nx.datum) - today) / 864e5);
+    var cd = days <= 0 ? 'Ma' : days === 1 ? 'Holnap' : '<b>' + days + '</b> nap múlva';
+    box.innerHTML = '<div class="hx-next-top"><p class="hx-label">Következő mérkőzés</p><p class="hx-count">' + cd + '</p></div>' +
+      '<p class="hx-next-teams"><b class="' + (home(nx) ? 'us' : '') + '">' + esc(nx.hazai) + '</b><i>vs</i><b class="' + (home(nx) ? '' : 'us') + '">' + esc(nx.vendeg) + '</b></p>' +
+      '<p class="hx-next-when">' + fmtLong(nx.datum) + (nx.ido ? ' · ' + esc(nx.ido) : '') + '</p>' +
+      '<p class="hx-next-meta">' + nx.fordulo + '. forduló · ' + (home(nx) ? 'Hazai pálya' : 'Idegenben') + (nx.helyszin ? ' · ' + esc(nx.helyszin) : '') + '</p>' +
+      '<a class="hx-next-link" href="merkozesek.html#fordulo-' + nx.fordulo + '">Mérkőzés adatlapja</a>';
+  }
+  function renderMiniTable(box, d) {
+    var t = d.tabella || {}, rows = t.sorok || [];
+    if (!rows.length) { box.hidden = true; return; }
+    var i = 0; rows.forEach(function (r, k) { if (r.csapat === T) i = k; });
+    var from = Math.max(0, Math.min(i - 2, rows.length - 5)), sl = rows.slice(from, from + 5);
+    box.innerHTML = '<div class="mt-head"><h3>Tabella</h3><span>' + esc(t.cim || '') + '</span></div>' +
+      '<table class="mt"><thead><tr><th scope="col">#</th><th scope="col">Csapat</th><th scope="col">M</th><th scope="col">GK</th><th scope="col">P</th></tr></thead><tbody>' +
+      sl.map(function (r, k) {
+        var g = String(r.golok || '').split(/[-–:]/), gk = g.length === 2 ? (+g[0] - +g[1]) : '';
+        return '<tr' + (r.csapat === T ? ' class="us"' : '') + '><td>' + (from + k + 1) + '</td><td>' + esc(r.csapat) + '</td><td>' + r.m + '</td><td>' + (gk > 0 ? '+' : '') + gk + '</td><td><b>' + r.p + '</b></td></tr>';
+      }).join('') + '</tbody></table><a class="hs-more" href="merkozesek.html#tabella">Teljes tabella</a>';
   }
   function renderStatbar(box, d, ms) {
     var rows = (d.tabella && d.tabella.sorok) || [], i = -1;
@@ -242,7 +269,8 @@
 
   function run() {
     var list = document.querySelector('[data-matches]'), recent = document.querySelector('[data-recent]'), stat = document.querySelector('[data-statbar]');
-    if (!list && !recent && !stat) return;
+    var next = document.querySelector('[data-next]'), fm = document.querySelector('[data-form]'), mini = document.querySelector('[data-minitable]');
+    if (!list && !recent && !stat && !next) return;
     fetch('data/merkozesek.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
       var ms = d.merkozesek || [];
       if (list) {
@@ -259,6 +287,9 @@
       }
       if (recent) renderRecent(recent, ms);
       if (stat) renderStatbar(stat, d, ms);
+      if (next) renderNext(next, ms);
+      if (fm) fm.innerHTML = form(ms);
+      if (mini) renderMiniTable(mini, d);
     }).catch(function () {
       if (list) list.innerHTML = '<p>A mérkőzések betöltése most nem sikerült. Kérjük, frissítsd az oldalt.</p>';
     });
