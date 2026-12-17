@@ -1,0 +1,27 @@
+.tao{display:grid;grid-template-columns:230px minmax(0,1fr);gap:1.25rem;margin-top:1.4rem;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.tao-menu{display:flex;flex-direction:column;background:#251e24;padding:.6rem}
+.tao-tab{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:.7rem .85rem;border-radius:8px;color:#efe2dc;text-decoration:none;border-left:3px solid transparent}
+.tao-tab b{font-size:1.05rem;letter-spacing:-.01em}
+.tao-tab span{font-size:.75rem;color:#b9a9ad;white-space:nowrap}
+.tao-tab:hover{background:#ffffff12;color:#fff}
+.tao-tab[aria-selected=true]{background:#ffffff14;color:#fff;border-left-color:var(--gold)}
+.tao-tab[aria-selected=true] b{color:var(--gold)}
+.tao-panels{padding:1.2rem 1.4rem 1.4rem 0}
+.tao-panel+.tao-panel{margin-top:1.6rem}
+.js .tao-panel+.tao-panel{margin-top:0}
+.tao-panel h3{font-size:1.15rem;margin-bottom:.8rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.tao-docs{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.tao-docs a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.9rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);min-height:56px}
+.tao-docs a:hover{border-color:var(--red);background:#fbf6f4}
+.tao-ico{font-size:.66rem;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:5px;padding:.3rem .45rem}
+.tao-t{font-weight:700;line-height:1.35}
+.tao-go{font-size:.85rem;font-weight:800;color:var(--red-dark);white-space:nowrap}
+.tao-go:after{content:" ↗"}
+@media(max-width:680px){
+.tao{grid-template-columns:1fr;gap:0}
+.tao-menu{flex-direction:row;overflow-x:auto;gap:.3rem;padding:.5rem;scrollbar-width:thin}
+.tao-tab{flex:none;flex-direction:column;gap:0;border-left:0;border-bottom:3px solid transparent;padding:.55rem .8rem}
+.tao-tab[aria-selected=true]{border-bottom-color:var(--gold)}
+.tao-panels{padding:1rem}
+.tao-go{display:none}
+}
