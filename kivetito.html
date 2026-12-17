@@ -46,6 +46,23 @@ body.idle{cursor:none}
 .hint{position:absolute;top:3vh;right:3vw;z-index:6;font-size:13px;color:var(--muted);background:rgba(5,11,13,.7);padding:8px 12px;transition:opacity .5s}
 body.idle .hint{opacity:0}
 .demo{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:7;background:var(--gold);color:var(--bg);font-size:12px;font-weight:700;padding:4px 10px;letter-spacing:.08em;text-transform:uppercase}
+.rv{position:absolute;inset:0;z-index:20;background:radial-gradient(1400px 700px at 50% -10%,rgba(214,176,106,.22),transparent 60%),#071114;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vh 8vw;opacity:0;pointer-events:none;transition:opacity .8s}
+.rv.on{opacity:1}
+.rv .k{font-size:clamp(14px,1.3vw,26px);letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+.rv h1{margin:1.5vh 0 0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(48px,6vw,120px);line-height:1;text-align:center}
+.rv .drum{margin-top:2vh;font-family:'Great Vibes',cursive;color:var(--gold);font-size:clamp(34px,3.6vw,72px);transition:opacity .6s}
+.rv .bars{width:min(1100px,84vw);margin-top:4vh;display:grid;gap:1.6vh}
+.rv .bar{position:relative;border:1px solid rgba(214,176,106,.3);background:rgba(10,21,24,.8);height:clamp(48px,6.4vh,84px);opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rv .bar.be{opacity:1;transform:none}
+.rv .bar .f{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,rgba(214,176,106,.18),rgba(214,176,106,.42));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.rv .bar .t{position:relative;height:100%;display:flex;align-items:center;justify-content:space-between;padding:0 1.6vw;font-size:clamp(18px,1.9vw,38px)}
+.rv .bar .t span{font-family:'Bebas Neue',sans-serif;color:var(--gold);font-size:1.2em}
+.rv .bar.gy{border-color:var(--gold);box-shadow:0 0 60px rgba(214,176,106,.35)}
+.rv .gy-nev{margin-top:3vh;font-family:'Great Vibes',cursive;color:var(--gold);font-size:clamp(60px,7vw,150px);line-height:1;text-align:center;opacity:0;transform:scale(.85);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1);text-shadow:0 0 40px rgba(214,176,106,.45)}
+.rv .gy-nev.be{opacity:1;transform:none}
+.vote{position:absolute;top:3vh;left:50%;transform:translateX(-50%);z-index:6;background:rgba(5,11,13,.85);border:1px solid var(--gold);padding:1vh 1.6vw;font-size:clamp(14px,1.2vw,24px);white-space:nowrap}
+.vote b{color:var(--gold)}
+.vote[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.layer,.layer .ph img,.cap{transition:none!important}}
 </style>
 </head>
@@ -59,8 +76,8 @@ body.idle .hint{opacity:0}
 <aside class="qr" id="qr" hidden>
   <div class="code" id="qr-kod"></div>
   <div>
-    <h2>Töltsd fel te is!</h2>
-    <p>Olvasd be a kódot, és a fotód pár másodperc múlva itt lesz a kivetítőn.</p>
+    <h2 id="qr-cim">Töltsd fel te is!</h2>
+    <p id="qr-szoveg">Olvasd be a kódot, és a fotód pár másodperc múlva itt lesz a kivetítőn.</p>
     <p class="url" id="qr-url"></p>
     <div class="n" id="szam"></div>
   </div>
@@ -72,6 +89,9 @@ body.idle .hint{opacity:0}
   <p>Olvasd be a kódot, és töltsd fel az este legjobb pillanatait!</p>
   <div class="url" id="ures-url"></div>
 </div>
+
+<div class="vote" id="vote" hidden></div>
+<div class="rv" id="rv" aria-live="polite"><div class="k">Az est díjai</div><h1 id="rv-cim"></h1><div class="drum" id="rv-drum">És a díjat kapja…</div><div class="bars" id="rv-bars"></div><div class="gy-nev" id="rv-nev"></div></div>
 
 <div class="hint" id="hint">Kattints a teljes képernyőhöz · F: teljes képernyő · →: következő</div>
 

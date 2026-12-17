@@ -1,5 +1,5 @@
 -- =====================================================================
---  VI. Taktaharkányi Sportbál – fotófal (Supabase)
+--  VI. Taktaharkányi Sportbál – fotófal + „Az est díjai” szavazás (Supabase)
 --  Futtatás: Supabase → SQL Editor → New query → ezt az egészet
 --  bemásolni → Run. Többször is lefuttatható (nem rontja el).
 -- =====================================================================
@@ -170,3 +170,116 @@ create policy "fotok_admin_lista" on storage.objects
 create policy "fotok_admin_torles" on storage.objects
   for delete to authenticated
   using (bucket_id = 'fotok' and public.foto_admin_e());
+
+-- =====================================================================
+--  „Az est díjai” – szavazás
+-- =====================================================================
+create table if not exists public.szavazas_kategoriak (
+  id        bigint generated always as identity primary key,
+  cim       text not null check (char_length(cim) between 1 and 80),
+  sorrend   int not null default 0,
+  -- rejtett: csak az admin látja | nyitott: lehet szavazni
+  -- lezart: látszik, de nem lehet szavazni | eredmeny: kihirdetve (mindenki látja az eredményt)
+  allapot   text not null default 'rejtett' check (allapot in ('rejtett','nyitott','lezart','eredmeny')),
+  modositva timestamptz not null default now()
+);
+create table if not exists public.szavazas_jeloltek (
+  id           bigint generated always as identity primary key,
+  kategoria_id bigint not null references public.szavazas_kategoriak(id) on delete cascade,
+  nev          text not null check (char_length(nev) between 1 and 80),
+  sorrend      int not null default 0
+);
+create table if not exists public.szavazatok (
+  kategoria_id bigint not null references public.szavazas_kategoriak(id) on delete cascade,
+  jelolt_id    bigint not null references public.szavazas_jeloltek(id) on delete cascade,
+  eszkoz       text not null check (char_length(eszkoz) between 8 and 64),
+  letrehozva   timestamptz not null default now(),
+  primary key (kategoria_id, eszkoz)
+);
+alter table public.szavazas_kategoriak enable row level security;
+alter table public.szavazas_jeloltek  enable row level security;
+alter table public.szavazatok         enable row level security;
+
+create or replace function public.szav_modositva() returns trigger language plpgsql as $$
+begin new.modositva := now(); return new; end; $$;
+drop trigger if exists szav_kat_modositva on public.szavazas_kategoriak;
+create trigger szav_kat_modositva before update on public.szavazas_kategoriak
+  for each row execute function public.szav_modositva();
+
+drop policy if exists "kat_nyilvanos" on public.szavazas_kategoriak;
+drop policy if exists "kat_admin"     on public.szavazas_kategoriak;
+drop policy if exists "jel_nyilvanos" on public.szavazas_jeloltek;
+drop policy if exists "jel_admin"     on public.szavazas_jeloltek;
+drop policy if exists "szav_admin"    on public.szavazatok;
+create policy "kat_nyilvanos" on public.szavazas_kategoriak for select to anon, authenticated
+  using (allapot <> 'rejtett');
+create policy "kat_admin" on public.szavazas_kategoriak for all to authenticated
+  using (public.foto_admin_e()) with check (public.foto_admin_e());
+create policy "jel_nyilvanos" on public.szavazas_jeloltek for select to anon, authenticated
+  using (exists (select 1 from public.szavazas_kategoriak k where k.id = kategoria_id and k.allapot <> 'rejtett'));
+create policy "jel_admin" on public.szavazas_jeloltek for all to authenticated
+  using (public.foto_admin_e()) with check (public.foto_admin_e());
+create policy "szav_admin" on public.szavazatok for select to authenticated
+  using (public.foto_admin_e());
+
+grant select on public.szavazas_kategoriak, public.szavazas_jeloltek to anon, authenticated;
+grant insert, update, delete on public.szavazas_kategoriak, public.szavazas_jeloltek to authenticated;
+grant select on public.szavazatok to authenticated;
+revoke insert, update, delete on public.szavazas_kategoriak, public.szavazas_jeloltek, public.szavazatok from anon;
+
+-- Szavazás (egy eszköz kategóriánként egy szavazat; amíg nyitott, módosítható)
+create or replace function public.szavaz(p_kategoria bigint, p_jelolt bigint, p_eszkoz text, p_kod text)
+returns json language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.szavazas_kategoriak where id = p_kategoria and allapot = 'nyitott') then
+    raise exception 'Ebben a kategóriában most nem lehet szavazni.' using errcode = 'P0001';
+  end if;
+  if not exists (select 1 from public.szavazas_jeloltek where id = p_jelolt and kategoria_id = p_kategoria) then
+    raise exception 'Ismeretlen jelölt.' using errcode = 'P0001';
+  end if;
+  if not public.foto_kod_ellenorzes(p_kod) then
+    raise exception 'Hibás bálkód.' using errcode = 'P0001';
+  end if;
+  if p_eszkoz is null or char_length(p_eszkoz) not between 8 and 64 then
+    raise exception 'Hibás kérés.' using errcode = 'P0001';
+  end if;
+  insert into public.szavazatok (kategoria_id, jelolt_id, eszkoz) values (p_kategoria, p_jelolt, p_eszkoz)
+  on conflict (kategoria_id, eszkoz) do update set jelolt_id = excluded.jelolt_id, letrehozva = now();
+  return json_build_object('ok', true, 'jelolt_id', p_jelolt);
+end; $$;
+
+-- Eredmény: kihirdetés után bárkinek, előtte csak az adminnak
+create or replace function public.szav_eredmeny(p_kategoria bigint)
+returns table (jelolt_id bigint, nev text, db bigint)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not (public.foto_admin_e() or exists (select 1 from public.szavazas_kategoriak where id = p_kategoria and allapot = 'eredmeny')) then
+    raise exception 'Az eredmény még nincs kihirdetve.' using errcode = 'P0001';
+  end if;
+  return query
+    select j.id, j.nev, count(s.eszkoz)
+      from public.szavazas_jeloltek j
+      left join public.szavazatok s on s.jelolt_id = j.id
+     where j.kategoria_id = p_kategoria
+     group by j.id, j.nev, j.sorrend
+     order by count(s.eszkoz) desc, j.sorrend, j.id;
+end; $$;
+
+-- A saját (eszközhöz tartozó) szavazatok lekérdezése, hogy a telefon emlékezzen
+create or replace function public.szav_sajat(p_eszkoz text)
+returns table (kategoria_id bigint, jelolt_id bigint)
+language sql stable security definer set search_path = public as $$
+  select kategoria_id, jelolt_id from public.szavazatok where eszkoz = p_eszkoz and char_length(p_eszkoz) >= 8;
+$$;
+
+revoke all on function public.szavaz(bigint, bigint, text, text) from public;
+revoke all on function public.szav_eredmeny(bigint) from public;
+revoke all on function public.szav_sajat(text) from public;
+grant execute on function public.szavaz(bigint, bigint, text, text) to anon, authenticated;
+grant execute on function public.szav_eredmeny(bigint) to anon, authenticated;
+grant execute on function public.szav_sajat(text) to anon, authenticated;
+
+-- Kezdő kategóriák (csak ha még nincs egy sem; rejtettek, a moderáló oldalon nyithatók)
+insert into public.szavazas_kategoriak (cim, sorrend)
+select v.cim, v.s from (values ('Az est táncosa', 1), ('A legelegánsabb pár', 2), ('A legjobb asztaltársaság', 3)) as v(cim, s)
+where not exists (select 1 from public.szavazas_kategoriak);

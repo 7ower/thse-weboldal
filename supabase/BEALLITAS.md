@@ -1,4 +1,4 @@
-# Fotófal beállítása (kb. 10 perc, ingyenes)
+# Fotófal + „Az est díjai” szavazás beállítása (kb. 10 perc, ingyenes)
 
 A fotófal a **Supabase** ingyenes csomagját használja tárhelynek és adatbázisnak.
 Bankkártya nem kell. Az ingyenes keret: 1 GB fotótárhely (kb. 2500 fotó a mi
@@ -17,7 +17,7 @@ méretezésünkkel), 5 GB letöltési forgalom havonta.
 ## 2. Adatbázis létrehozása
 
 1. Bal oldalt **SQL Editor** → **New query**.
-2. Másold be a [`supabase/fotok.sql`](fotok.sql) fájl teljes tartalmát → **Run**.
+2. Másold be a [`supabase/sportbal.sql`](sportbal.sql) fájl teljes tartalmát → **Run**.
    - „Success. No rows returned” – ez a jó válasz.
 
 ## 3. A te moderátori fiókod
@@ -54,6 +54,8 @@ méretezésünkkel), 5 GB letöltési forgalom havonta.
 - `https://taktaharkanyise.hu/fotok-admin.html` – lépj be, rejtsd el / töröld a próbaképet.
 - `https://taktaharkanyise.hu/kivetito.html` – a bálterem kivetítője (laptop + projektor/TV).
 - `https://taktaharkanyise.hu/asztalkartya.html` – nyomtatható QR-kártyák az asztalokra.
+- `https://taktaharkanyise.hu/szavazas.html` – „Az est díjai” szavazás a vendégeknek.
+- `https://taktaharkanyise.hu/szavazas-admin.html` – kategóriák, jelöltek, szavazás nyitása/zárása, kihirdetés.
 
 Beállítás nélkül is kipróbálható minden: tedd az oldal címe után, hogy `?demo`
 (pl. `fotok.html?demo`). Ilyenkor semmi nem kerül fel, a moderálás jelszava: `demo`.
@@ -75,3 +77,17 @@ Beállítás nélkül is kipróbálható minden: tedd az oldal címe után, hogy
   letöltheted egyben (pl. Facebook-albumhoz).
 - **Kivetítő:** kattints bele a teljes képernyőhöz. `kivetito.html?mp=10` → 10 mp/kép.
   Az új fotók soron kívül, „Új fotó” jelzéssel jönnek.
+
+## „Az est díjai” szavazás
+
+- Három kategória előre fel van véve (*Az est táncosa*, *A legelegánsabb pár*,
+  *A legjobb asztaltársaság*), rejtett állapotban. Átnevezheted, törölheted, újat adhatsz hozzá.
+- A jelölteket a bál közben is felveheted (pl. a 4–5 legjobb táncos neve, vagy asztalszámok).
+- Állapotok: **Rejtett** → **Nyitott** (szavazás) → **Lezárva** → **Kihirdetve**.
+  Kihirdetéskor a kivetítőn kb. 25 másodperces animált eredményhirdetés indul
+  (alulról épülő oszlopok, a végén a győztes neve aranyban), utána folytatódik a diavetítés.
+- Amíg egy kategória nyitott, a kivetítő sarkában a QR-kód felváltva a fotófeltöltésre és a szavazásra visz.
+- Eszközönként (telefononként) kategóriánként egy szavazat számít; amíg nyitott, módosítható.
+  Ez egy baráti bálhoz elég; egy elszánt csaló több böngészőből többször is szavazhat.
+  Ha szigorúbb kell, a bálkód itt is érvényes.
+- Kipróbálás: `szavazas.html?demo`, `kivetito.html?demo&hirdet` (az utóbbi azonnal lejátssza a kihirdetést).

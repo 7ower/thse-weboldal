@@ -71,6 +71,67 @@
   frissit();
   setInterval(frissit, 15000);
 
+  // ---------- „Az est díjai”: szavazás-jelzés + eredményhirdetés ----------
+  var szavCel = F.oldalUrl(kod, 'szavazas.html');
+  var qrFoto = $('qr-kod').innerHTML, qrSzav = F.qrSvg(szavCel, { margo: 1 });
+  var nyitottak = [], latottMod = null, kihirdetes = [], rvFut = false, qrValt = 0;
+  function qrForgat() {
+    var szav = nyitottak.length && (++qrValt % 2 === 0);
+    $('qr-kod').innerHTML = szav ? qrSzav : qrFoto;
+    $('qr-cim').textContent = szav ? 'Szavazz most!' : 'Töltsd fel te is!';
+    $('qr-szoveg').textContent = szav ? 'Az est díjai: ' + nyitottak.map(function (k) { return k.cim; }).join(', ') + '.' : 'Olvasd be a kódot, és a fotód pár másodperc múlva itt lesz a kivetítőn.';
+    $('qr-url').textContent = (szav ? szavCel : cel).replace(/^https?:\/\//, '').replace(/\.html(\?.*)?$/, '');
+  }
+  setInterval(qrForgat, 12000);
+  function szavFrissit() {
+    if (!api.kategoriak) return;
+    api.kategoriak().then(function (l) {
+      nyitottak = l.filter(function (k) { return k.allapot === 'nyitott'; });
+      var v = $('vote');
+      if (nyitottak.length) { v.innerHTML = 'Szavazás folyik: <b>' + esc(nyitottak.map(function (k) { return k.cim; }).join(' · ')) + '</b>'; v.hidden = false; }
+      else v.hidden = true;
+      var elso = latottMod === null; latottMod = latottMod || {};
+      l.forEach(function (k) {
+        if (k.allapot === 'eredmeny' && latottMod[k.id] !== k.modositva && !elso) kihirdetes.push(k);
+        latottMod[k.id] = k.modositva;
+      });
+      if (p.has('hirdet')) { var h = l.filter(function (k) { return String(k.id) === p.get('hirdet') || (p.get('hirdet') === '' && k.allapot === 'eredmeny'); }); if (elso && h.length) kihirdetes = kihirdetes.concat(h.slice(0, 1)); }
+      if (!rvFut && kihirdetes.length) hirdet(kihirdetes.shift());
+    }).catch(function () {});
+  }
+  function hirdet(k) {
+    rvFut = true;
+    api.eredmeny(k.id).then(function (r) {
+      r = r.map(function (x) { return { nev: x.nev, db: Number(x.db) }; });
+      var max = Math.max.apply(null, r.map(function (x) { return x.db; }).concat([1]));
+      var gyDb = r.length ? r[0].db : 0;
+      $('rv-cim').textContent = k.cim; $('rv-drum').style.opacity = 1; $('rv-nev').classList.remove('be'); $('rv-nev').textContent = '';
+      var sorrend = r.slice().reverse(); // alulról felfelé épül
+      $('rv-bars').innerHTML = r.map(function (x, i) {
+        return '<div class="bar' + (x.db === gyDb && gyDb > 0 ? ' gy' : '') + '" data-i="' + i + '"><div class="f" data-w="' + Math.round(x.db / max * 100) + '"></div><div class="t"><b>' + esc(x.nev) + '</b><span>' + x.db + '</span></div></div>';
+      }).join('');
+      $('rv').classList.add('on');
+      var bars = $('rv-bars').children, ido = 3200;
+      sorrend.forEach(function (x, j) {
+        var el = bars[r.length - 1 - j];
+        setTimeout(function () { el.classList.add('be'); setTimeout(function () { el.querySelector('.f').style.width = el.querySelector('.f').dataset.w + '%'; }, 200); }, ido);
+        ido += 1500;
+      });
+      setTimeout(function () {
+        $('rv-drum').style.opacity = 0;
+        var gyk = r.filter(function (x) { return x.db === gyDb && gyDb > 0; }).map(function (x) { return x.nev; });
+        $('rv-nev').textContent = gyk.length ? gyk.join(' & ') : '';
+        $('rv-nev').classList.add('be');
+      }, ido + 600);
+      setTimeout(function () {
+        $('rv').classList.remove('on'); rvFut = false;
+        if (kihirdetes.length) setTimeout(function () { hirdet(kihirdetes.shift()); }, 1200);
+      }, ido + 600 + 16000);
+    }).catch(function () { rvFut = false; });
+  }
+  szavFrissit();
+  setInterval(szavFrissit, 8000);
+
   // Teljes képernyő, egér elrejtése, billentyűk
   function teljes() { var e = document.documentElement; if (!document.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(function () {}); }
   document.addEventListener('click', teljes);

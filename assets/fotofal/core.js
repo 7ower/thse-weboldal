@@ -53,6 +53,18 @@
     return m;
   }
 
+  function eszkozId() {
+    var k = 'thse-eszkoz', v = null;
+    try { v = localStorage.getItem(k); if (!v) { v = uuid(); localStorage.setItem(k, v); } } catch (e) { v = v || uuid(); }
+    return v;
+  }
+  function katRendez(l) {
+    return l.map(function (k) {
+      var j = (k.szavazas_jeloltek || k.jeloltek || []).slice().sort(function (a, b) { return (a.sorrend - b.sorrend) || (a.id - b.id); });
+      return { id: k.id, cim: k.cim, allapot: k.allapot, sorrend: k.sorrend, modositva: k.modositva, jeloltek: j };
+    }).sort(function (a, b) { return (a.sorrend - b.sorrend) || (a.id - b.id); });
+  }
+
   // ---------- Képfeldolgozás (átméretezés, EXIF/GPS eltávolítása) ----------
   function kepBetolt(file) {
     return new Promise(function (ok, nem) {
@@ -158,6 +170,23 @@
           .then(function () { return sb.from('fotok').delete().eq('id', id).then(chk); });
       },
       beallitasok: function () { return sb.from('foto_beallitasok').select('*').eq('id', 1).single().then(chk); },
+      // --- szavazás ---
+      kategoriak: function () {
+        return sb.from('szavazas_kategoriak').select('id,cim,allapot,sorrend,modositva,szavazas_jeloltek(id,nev,sorrend)').then(chk).then(katRendez);
+      },
+      szavaz: function (kat, jel, kod) { return sb.rpc('szavaz', { p_kategoria: kat, p_jelolt: jel, p_eszkoz: eszkozId(), p_kod: kod || '' }).then(chk); },
+      sajatSzavazatok: function () {
+        return sb.rpc('szav_sajat', { p_eszkoz: eszkozId() }).then(chk).then(function (l) { var m = {}; (l || []).forEach(function (x) { m[x.kategoria_id] = x.jelolt_id; }); return m; });
+      },
+      eredmeny: function (kat) { return sb.rpc('szav_eredmeny', { p_kategoria: kat }).then(chk); },
+      katMentes: function (k) {
+        var adat = {}; ['cim', 'sorrend', 'allapot'].forEach(function (x) { if (k[x] !== undefined) adat[x] = k[x]; });
+        var q = k.id ? sb.from('szavazas_kategoriak').update(adat).eq('id', k.id) : sb.from('szavazas_kategoriak').insert(adat);
+        return q.select('id').then(chk);
+      },
+      katTorles: function (id) { return sb.from('szavazas_kategoriak').delete().eq('id', id).then(chk); },
+      jeloltUj: function (kat, nev, sorrend) { return sb.from('szavazas_jeloltek').insert({ kategoria_id: kat, nev: nev, sorrend: sorrend || 0 }).select('id').then(chk); },
+      jeloltTorles: function (id) { return sb.from('szavazas_jeloltek').delete().eq('id', id).then(chk); },
       beallitasMentes: function (b) {
         return sb.from('foto_beallitasok').update({
           feltoltes_nyitva: !!b.feltoltes_nyitva, elozetes_jovahagyas: !!b.elozetes_jovahagyas,
@@ -169,7 +198,7 @@
 
   // ---------- Bemutató mód (helyi adatok, semmi nem kerül fel) ----------
   function bemutato() {
-    var KEY = 'fotofal-demo-allapot';
+    var KEY = 'fotofal-demo-allapot-2';
     var minta = [
       ['assets/csapat/felnott-2025-26-1200.webp', 'Kovács Anna', 'A csapat teljes díszben ✨', 1200, 800, 14],
       ['assets/sportbal/plakat.jpg', 'Szervezők', 'Ma este találkozunk!', 1060, 1484, 9],
@@ -187,6 +216,12 @@
       s = {
         beallitasok: { id: 1, feltoltes_nyitva: true, elozetes_jovahagyas: false, kod: '' },
         admin: false,
+        kategoriak: [
+          { id: 1, cim: 'Az est táncosa', sorrend: 1, allapot: 'nyitott', modositva: new Date(t).toISOString(), jeloltek: [{ id: 11, nev: 'Kovács Anna', sorrend: 1 }, { id: 12, nev: 'Nagy Péter', sorrend: 2 }, { id: 13, nev: 'Szabó Eszter', sorrend: 3 }] },
+          { id: 2, cim: 'A legelegánsabb pár', sorrend: 2, allapot: 'eredmeny', modositva: new Date(t).toISOString(), jeloltek: [{ id: 21, nev: 'Tóth Bence és Lili', sorrend: 1 }, { id: 22, nev: 'Kiss Gergő és Dóra', sorrend: 2 }, { id: 23, nev: 'Varga Máté és Réka', sorrend: 3 }] },
+          { id: 3, cim: 'A legjobb asztaltársaság', sorrend: 3, allapot: 'rejtett', modositva: new Date(t).toISOString(), jeloltek: [{ id: 31, nev: '3-as asztal', sorrend: 1 }, { id: 32, nev: '7-es asztal', sorrend: 2 }] }
+        ],
+        szavazatok: { 1: { a: 11, b: 12, c: 11, d: 13, e: 11 }, 2: { a: 21, b: 22, c: 21, d: 21, e: 23, f: 22, g: 21 }, 3: {} },
         fotok: minta.map(function (m, i) {
           return { id: uuid(), src: m[0], nev: m[1] || null, felirat: m[2] || null, statusz: i === 5 ? 'rejtett' : 'lathato',
             szelesseg: m[3], magassag: m[4], kedvelesek: m[5], letrehozva: new Date(t - (i + 1) * 7 * 60000).toISOString() };
@@ -240,6 +275,44 @@
       statusz: function (id, st) { s.fotok.forEach(function (f) { if (f.id === id) f.statusz = st; }); ment(); return kesleltet(true, 150); },
       torol: function (id) { s.fotok = s.fotok.filter(function (f) { return f.id !== id; }); ment(); return kesleltet(true, 200); },
       beallitasok: function () { return kesleltet(masol(s.beallitasok), 100); },
+      kategoriak: function () {
+        return kesleltet(katRendez(JSON.parse(JSON.stringify(s.kategoriak.filter(function (k) { return s.admin || k.allapot !== 'rejtett'; })))), 120);
+      },
+      szavaz: function (kat, jel, kod) {
+        var k = s.kategoriak.filter(function (x) { return x.id === kat; })[0];
+        if (!k || k.allapot !== 'nyitott') return Promise.reject(new Error('Ebben a kategóriában most nem lehet szavazni.'));
+        var b = s.beallitasok;
+        if ((b.kod || '').trim() && (b.kod || '').trim().toLowerCase() !== (kod || '').trim().toLowerCase()) return Promise.reject(new Error('Hibás bálkód.'));
+        (s.szavazatok[kat] = s.szavazatok[kat] || {})[eszkozId()] = jel; ment();
+        return kesleltet({ ok: true, jelolt_id: jel }, 250);
+      },
+      sajatSzavazatok: function () {
+        var m = {}, e = eszkozId();
+        Object.keys(s.szavazatok).forEach(function (k) { if (s.szavazatok[k][e]) m[k] = s.szavazatok[k][e]; });
+        return kesleltet(m, 80);
+      },
+      eredmeny: function (kat) {
+        var k = s.kategoriak.filter(function (x) { return x.id === kat; })[0];
+        if (!k || (!s.admin && k.allapot !== 'eredmeny')) return Promise.reject(new Error('Az eredmény még nincs kihirdetve.'));
+        var v = s.szavazatok[kat] || {};
+        var l = k.jeloltek.map(function (j) { return { jelolt_id: j.id, nev: j.nev, db: Object.keys(v).filter(function (e) { return v[e] === j.id; }).length }; });
+        return kesleltet(l.sort(function (a, b) { return b.db - a.db; }), 150);
+      },
+      katMentes: function (k) {
+        var most = new Date().toISOString();
+        if (k.id) s.kategoriak.forEach(function (x) { if (x.id === k.id) { ['cim', 'sorrend', 'allapot'].forEach(function (f) { if (k[f] !== undefined) x[f] = k[f]; }); x.modositva = most; } });
+        else s.kategoriak.push({ id: Date.now(), cim: k.cim, sorrend: k.sorrend || 99, allapot: k.allapot || 'rejtett', modositva: most, jeloltek: [] });
+        ment(); return kesleltet(true, 150);
+      },
+      katTorles: function (id) { s.kategoriak = s.kategoriak.filter(function (x) { return x.id !== id; }); ment(); return kesleltet(true, 150); },
+      jeloltUj: function (kat, nev, sorrend) {
+        s.kategoriak.forEach(function (x) { if (x.id === kat) x.jeloltek.push({ id: Date.now(), nev: nev, sorrend: sorrend || 0 }); });
+        ment(); return kesleltet(true, 150);
+      },
+      jeloltTorles: function (id) {
+        s.kategoriak.forEach(function (x) { x.jeloltek = x.jeloltek.filter(function (j) { return j.id !== id; }); });
+        ment(); return kesleltet(true, 150);
+      },
       beallitasMentes: function (b) {
         s.beallitasok = { id: 1, feltoltes_nyitva: !!b.feltoltes_nyitva, elozetes_jovahagyas: !!b.elozetes_jovahagyas, kod: (b.kod || '').trim() };
         ment(); return kesleltet(masol(s.beallitasok), 200);
@@ -258,15 +331,16 @@
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + ' ' + t + '" shape-rendering="crispEdges" role="img" aria-label="QR-kód: ' + esc(szoveg) + '">' +
       '<rect width="' + t + '" height="' + t + '" fill="' + (opts.hatter || '#fff') + '"/><path d="' + d + '" fill="' + (opts.szin || '#0A1518') + '"/></svg>';
   }
-  function oldalUrl(kod) {
+  function oldalUrl(kod, lap) {
     var u = CFG.oldal || (location.origin + location.pathname.replace(/[^/]*$/, '') + 'fotok.html');
+    if (lap) u = u.replace(/[^/]*$/, lap);
     return kod ? u + '?kod=' + encodeURIComponent(kod) : u;
   }
 
   var api = mod === 'eles' ? eles() : (mod === 'demo' ? bemutato() : null);
 
   window.Fotofal = {
-    mod: mod, api: api, link: link, esc: esc, ido: ido, hiba: hiba,
+    mod: mod, api: api, link: link, esc: esc, ido: ido, hiba: hiba, eszkozId: eszkozId,
     feldolgoz: feldolgoz, qrSvg: qrSvg, oldalUrl: oldalUrl, uuid: uuid
   };
 })();
