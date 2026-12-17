@@ -58,6 +58,11 @@
     var html = '<div class="md-body">';
     html += '<dl class="md-info">' + info.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
     if (m.megjegyzes) html += '<p class="md-note">' + esc(m.megjegyzes) + '</p>';
+    if (m.ertekeles && m.ertekeles.szoveg) {
+      html += '<blockquote class="md-review"><div class="md-review-head"><span class="ov-label">Mérkőzés értékelése</span>' + (m.ertekeles.datum ? '<span class="small">' + fmtShort(m.ertekeles.datum) + '</span>' : '') + '</div>' +
+        String(m.ertekeles.szoveg).split(/\n{2,}/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') +
+        (m.ertekeles.kep ? '<img src="' + esc(m.ertekeles.kep) + '" alt="" loading="lazy">' : '') + '</blockquote>';
+    }
     var ev = events(m);
     if (ev) {
       html += '<div class="md-block"><h4>Gólok és lapok</h4><div class="ev-head"><span>' + esc(m.hazai) + '</span><span>' + esc(m.vendeg) + '</span></div><ol class="evlist">' + ev + '</ol></div>';
