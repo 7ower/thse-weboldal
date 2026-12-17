@@ -1,5 +1,5 @@
 {
- "_leiras": "A Mérkőzések oldal és a főoldal ebből a fájlból dolgozik. Eredmény formátuma: \"hazai-vendég\" (pl. \"2-1\"); lejátszatlan meccsnél hagyd el az eredmeny mezőt. Meccsértékelés: \"ertekeles\": {datum, szerzo, szoveg, kep} (kep: assets/ertekelesek/fordulo-NN.jpg).",
+ "_leiras": "A Mérkőzések oldal és a főoldal ebből a fájlból dolgozik. Eredmény formátuma: \"hazai-vendég\" (pl. \"2-1\"); lejátszatlan meccsnél hagyd el az eredmeny mezőt. Meccsértékelés: \"ertekeles\": {datum, szerzo, szoveg, kep} (kep: assets/ertekelesek/fordulo-NN.jpg). Lejátszatlan meccsnél az \"mlsz\" mező az MLSZ adatbank meccsoldala (ha még nincs, a forduló oldala); a meccs linkje erre visz.",
  "ideny": "2026/27",
  "bajnoksag": "BAZ vármegyei II. osztály, Kelet",
  "csapat": "Taktaharkányi SE",
@@ -1240,7 +1240,8 @@
    "hazai": "Taktaharkányi SE",
    "vendeg": "Pácin SE",
    "helyszin": "Taktaharkány, sportpálya",
-   "megjegyzes": "Az őszről elhalasztott 13. fordulós mérkőzés új időpontja."
+   "megjegyzes": "Az őszről elhalasztott 13. fordulós mérkőzés új időpontja.",
+   "mlsz": "https://adatbank.mlsz.hu/match/67/4/34086/13/2199782.html"
   },
   {
    "fordulo": 14,
@@ -1248,7 +1249,8 @@
    "ido": "14:30",
    "hazai": "Taktaharkányi SE",
    "vendeg": "Pálháza FC",
-   "helyszin": "Taktaharkány, sportpálya"
+   "helyszin": "Taktaharkány, sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/14.html"
   },
   {
    "fordulo": 15,
@@ -1256,7 +1258,8 @@
    "ido": "15:00",
    "hazai": "Taktaszada KSE",
    "vendeg": "Taktaharkányi SE",
-   "helyszin": "Taktaszada Sportpálya"
+   "helyszin": "Taktaszada Sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/15.html"
   },
   {
    "fordulo": 16,
@@ -1264,7 +1267,8 @@
    "ido": "16:00",
    "hazai": "Taktaharkányi SE",
    "vendeg": "Telkibánya",
-   "helyszin": "Taktaharkány, sportpálya"
+   "helyszin": "Taktaharkány, sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/16.html"
   },
   {
    "fordulo": 17,
@@ -1272,7 +1276,8 @@
    "ido": "16:30",
    "hazai": "Taktaharkányi SE",
    "vendeg": "Garadna-Talentum SC",
-   "helyszin": "Taktaharkány, sportpálya"
+   "helyszin": "Taktaharkány, sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/17.html"
   },
   {
    "fordulo": 18,
@@ -1280,7 +1285,8 @@
    "ido": "16:30",
    "hazai": "Taktaharkányi SE",
    "vendeg": "Ináncs KSE",
-   "helyszin": "Taktaharkány, sportpálya"
+   "helyszin": "Taktaharkány, sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/18.html"
   },
   {
    "fordulo": 19,
@@ -1288,7 +1294,8 @@
    "ido": "16:30",
    "hazai": "Karcsa LSE",
    "vendeg": "Taktaharkányi SE",
-   "helyszin": "Karcsai Sportpálya"
+   "helyszin": "Karcsai Sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/19.html"
   },
   {
    "fordulo": 20,
@@ -1296,7 +1303,8 @@
    "ido": "17:00",
    "hazai": "Taktaharkányi SE",
    "vendeg": "Tokaj FC",
-   "helyszin": "Taktaharkány, sportpálya"
+   "helyszin": "Taktaharkány, sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/20.html"
   },
   {
    "fordulo": 21,
@@ -1304,7 +1312,8 @@
    "ido": "17:00",
    "hazai": "Erdőhorváti SC",
    "vendeg": "Taktaharkányi SE",
-   "helyszin": "Erdőhorváti Sportpálya"
+   "helyszin": "Erdőhorváti Sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/21.html"
   },
   {
    "fordulo": 22,
@@ -1312,7 +1321,8 @@
    "ido": "17:00",
    "hazai": "Taktaharkányi SE",
    "vendeg": "Gönc VSE",
-   "helyszin": "Taktaharkány, sportpálya"
+   "helyszin": "Taktaharkány, sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/22.html"
   },
   {
    "fordulo": 23,
@@ -1320,7 +1330,8 @@
    "ido": "17:00",
    "hazai": "Taktaharkányi SE",
    "vendeg": "Mádi FC",
-   "helyszin": "Taktaharkány, sportpálya"
+   "helyszin": "Taktaharkány, sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/23.html"
   },
   {
    "fordulo": 24,
@@ -1328,7 +1339,8 @@
    "ido": "17:00",
    "hazai": "RSE II. Encs",
    "vendeg": "Taktaharkányi SE",
-   "helyszin": "Encs Városi Sportközpont"
+   "helyszin": "Encs Városi Sportközpont",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/24.html"
   },
   {
    "fordulo": 25,
@@ -1336,7 +1348,8 @@
    "ido": "17:00",
    "hazai": "Taktaharkányi SE",
    "vendeg": "Tiszaladány KSIE",
-   "helyszin": "Taktaharkány, sportpálya"
+   "helyszin": "Taktaharkány, sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/25.html"
   },
   {
    "fordulo": 26,
@@ -1344,7 +1357,8 @@
    "ido": "17:00",
    "hazai": "Pácin SE",
    "vendeg": "Taktaharkányi SE",
-   "helyszin": "Pácin Sportpálya"
+   "helyszin": "Pácin Sportpálya",
+   "mlsz": "https://adatbank.mlsz.hu/league/67/4/34086/26.html"
   }
  ],
  "szezon_ertekeles": {

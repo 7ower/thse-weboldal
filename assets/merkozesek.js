@@ -56,7 +56,9 @@
       '<div class="review-by">' + (r.szerzo ? '<b>' + esc(r.szerzo) + '</b>' : '') + (r.datum ? '<span>' + fmtShort(r.datum) + '</span>' : '') + '</div></div></section>';
   }
 
-  function matchUrl(m) { return 'merkozes.html?fordulo=' + m.fordulo; }
+  function isExt(m) { return !score(m) && !!m.mlsz; }
+  function matchUrl(m) { return isExt(m) ? m.mlsz : 'merkozes.html?fordulo=' + m.fordulo; }
+  function tgt(m) { return isExt(m) ? ' target="_blank" rel="noopener"' : ''; }
 
   function details(m, single) {
     var res = result(m);
@@ -87,7 +89,7 @@
       html += '</div>';
     }
     if (!res) html += '<p class="small">A mérkőzés még nem került lejátszásra. Az időpont változhat.</p>';
-    if (!single) html += '<div class="md-actions"><a class="button md-open" href="' + matchUrl(m) + '">Mérkőzés oldala →</a><button type="button" class="linkbtn" data-copy="' + matchUrl(m) + '">Link másolása</button><span class="small" data-copied aria-live="polite"></span></div>';
+    if (!single) html += '<div class="md-actions"><a class="button md-open" href="' + matchUrl(m) + '"' + tgt(m) + '>' + (isExt(m) ? 'Mérkőzés az MLSZ adatbankban ↗' : 'Mérkőzés oldala →') + '</a><button type="button" class="linkbtn" data-copy="' + matchUrl(m) + '">Link másolása</button><span class="small" data-copied aria-live="polite"></span></div>';
     return html + '</div>';
   }
 
@@ -119,7 +121,7 @@
   }
   function form(ms) {
     return ms.filter(score).sort(function (a, b) { return b.datum.localeCompare(a.datum); }).slice(0, 5).reverse()
-      .map(function (m) { var r = result(m); return '<a class="rbadge ' + r.r + '" href="' + matchUrl(m) + '" title="' + esc(m.hazai + ' – ' + m.vendeg + ' ' + m.eredmeny) + '">' + RSHORT[r.r] + '</a>'; }).join('');
+      .map(function (m) { var r = result(m); return '<a class="rbadge ' + r.r + '" href="' + matchUrl(m) + '"' + tgt(m) + ' title="' + esc(m.hazai + ' – ' + m.vendeg + ' ' + m.eredmeny) + '">' + RSHORT[r.r] + '</a>'; }).join('');
   }
 
   function renderOverview(box, d, ms) {
@@ -134,7 +136,7 @@
         '<div class="ov-nx-date"><b>' + fmtShort(nx.datum) + '</b><span>' + (NAP[dateObj(nx.datum).getDay()]) + (nx.ido ? ' · ' + esc(nx.ido) : '') + '</span></div>' +
         '<div class="ov-nx-teams"><span class="' + (nx.hazai === T ? 'us' : '') + '">' + esc(nx.hazai) + '</span><i>vs</i><span class="' + (nx.vendeg === T ? 'us' : '') + '">' + esc(nx.vendeg) + '</span></div>' +
         '<div class="ov-nx-meta"><span>' + nx.fordulo + '. forduló</span><span>' + (home(nx) ? 'Hazai pálya' : 'Idegenben') + '</span>' + (nx.helyszin ? '<span>' + esc(nx.helyszin) + '</span>' : '') + '</div>' +
-        '<a class="ov-nx-link" href="#fordulo-' + nx.fordulo + '">Mérkőzés adatlapja →</a>'
+        '<a class="ov-nx-link" href="' + matchUrl(nx) + '"' + tgt(nx) + '>' + (isExt(nx) ? 'Mérkőzés az MLSZ adatbankban ↗' : 'Mérkőzés adatlapja →') + '</a>'
       : '<div class="ov-label">Idény vége</div><p>Az idény összes mérkőzése lejátszva.</p>';
     var max = st.scorers.length ? st.scorers[0][1] : 1;
     box.innerHTML =
@@ -238,7 +240,7 @@
       '<span class="mh-team' + (m.vendeg === T ? ' us' : '') + '">' + esc(m.vendeg) + '</span>';
     if (sub) sub.innerHTML = fmtLong(m.datum) + (m.ido ? ', ' + esc(m.ido) : '') + (m.helyszin ? ' · ' + esc(m.helyszin) : '') + (res ? ' · <span class="rbadge ' + res.r + '">' + RLABEL[res.r] + '</span>' : '');
     var prev = sorted[i - 1], next = sorted[i + 1];
-    var nav = function (x, lbl, cls) { return x ? '<a class="mh-nav ' + cls + '" href="' + matchUrl(x) + '"><span>' + lbl + ' · ' + x.fordulo + '. forduló</span><b>' + esc(x.hazai + ' – ' + x.vendeg) + (score(x) ? ' ' + score(x).join('–') : '') + '</b></a>' : '<span></span>'; };
+    var nav = function (x, lbl, cls) { return x ? '<a class="mh-nav ' + cls + '" href="' + matchUrl(x) + '"' + tgt(x) + '><span>' + lbl + ' · ' + x.fordulo + '. forduló</span><b>' + esc(x.hazai + ' – ' + x.vendeg) + (score(x) ? ' ' + score(x).join('–') : '') + '</b></a>' : '<span></span>'; };
     box.innerHTML = '<div class="single">' + details(m, true) + '</div>' +
       '<div class="md-actions single-actions"><button type="button" class="button outline dark" data-copy="' + matchUrl(m) + '">Link másolása</button><span class="small" data-copied aria-live="polite"></span><a class="cardlink" href="merkozesek.html">Összes mérkőzés →</a></div>' +
       '<nav class="mh-navs" aria-label="Szomszédos mérkőzések">' + nav(prev, '← Előző', 'prev') + nav(next, 'Következő →', 'next') + '</nav>';
@@ -251,7 +253,7 @@
     var list = ms.filter(score).sort(function (a, b) { return b.datum.localeCompare(a.datum); }).slice(0, n);
     box.innerHTML = '<ol class="rs">' + list.map(function (m) {
       var s = score(m), r = result(m), p = parts(m.datum);
-      return '<li><a class="rs-row ' + r.r + '" href="' + matchUrl(m) + '">' +
+      return '<li><a class="rs-row ' + r.r + '" href="' + matchUrl(m) + '"' + tgt(m) + '>' +
         '<span class="rs-date"><b>' + p[2] + '</b>' + HONAP[p[1] - 1] + '</span>' +
         '<span class="rs-teams"><span class="' + (home(m) ? 'us' : '') + '">' + esc(m.hazai) + '</span><span class="' + (home(m) ? '' : 'us') + '">' + esc(m.vendeg) + '</span></span>' +
         '<span class="rs-score"><span>' + s[0] + '</span><span>' + s[1] + '</span></span>' +
@@ -269,7 +271,7 @@
       '<p class="hx-next-teams"><b class="' + (home(nx) ? 'us' : '') + '">' + esc(nx.hazai) + '</b><i>vs</i><b class="' + (home(nx) ? '' : 'us') + '">' + esc(nx.vendeg) + '</b></p>' +
       '<p class="hx-next-when">' + fmtLong(nx.datum) + (nx.ido ? ' · ' + esc(nx.ido) : '') + '</p>' +
       '<p class="hx-next-meta">' + nx.fordulo + '. forduló · ' + (home(nx) ? 'Hazai pálya' : 'Idegenben') + (nx.helyszin ? ' · ' + esc(nx.helyszin) : '') + '</p>' +
-      '<a class="hx-next-link" href="' + matchUrl(nx) + '">Mérkőzés adatlapja</a>';
+      '<a class="hx-next-link" href="' + matchUrl(nx) + '"' + tgt(nx) + '>Mérkőzés adatlapja' + (isExt(nx) ? ' ↗' : '') + '</a>';
   }
   function renderMiniTable(box, d) {
     var t = d.tabella || {}, rows = t.sorok || [];
