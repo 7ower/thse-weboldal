@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fotófal – moderálás</title>
+<meta name="theme-color" content="#0A1518">
+<link rel="icon" type="image/png" href="assets/sportbal/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Great+Vibes&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/fotofal/fotofal.css?v=20261218f">
+<style>
+.adm-login{max-width:420px;margin:56px auto;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);padding:28px}
+.adm-login h1{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:38px}
+.adm-login p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.adm-login .ff-field{margin-bottom:12px}
+.adm-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 18px}
+.adm-bar h1{margin:0;font-family:var(--display);font-weight:400;font-size:42px;line-height:1}
+.adm-bar .r{display:flex;flex-wrap:wrap;gap:8px}
+.adm-set{background:var(--panel);border:1px solid var(--line);padding:18px 20px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px 28px}
+.adm-set label.sw{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px}
+.adm-set label.sw input{width:20px;height:20px;accent-color:var(--gold)}
+.adm-set small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.adm-set .ff-field{min-width:200px}
+.adm-stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px;align-items:center;justify-content:space-between}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding-bottom:48px}
+.adm-card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.adm-card.fuggo{border-color:var(--gold)}
+.adm-card.rejtett .thumb img{opacity:.35;filter:grayscale(1)}
+.adm-card .thumb{position:relative;aspect-ratio:1;background:#071012;display:block;overflow:hidden}
+.adm-card .thumb img{width:100%;height:100%;object-fit:cover}
+.adm-card .badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;background:#0A1518;color:var(--soft)}
+.adm-card.fuggo .badge{background:var(--gold);color:var(--bg)}
+.adm-card.rejtett .badge{background:#5a2a24;color:#F3B2A8}
+.adm-card .meta{padding:10px 12px;font-size:13px;color:var(--muted);flex:1}
+.adm-card .meta b{color:var(--cream);font-weight:600}
+.adm-card .meta p{margin:4px 0 0;color:var(--soft);word-break:break-word}
+.adm-card .acts{display:flex;gap:6px;padding:0 12px 12px;flex-wrap:wrap}
+.adm-card .acts .btn{flex:1}
+.adm-prog{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header class="ff-head">
+  <div class="wrap">
+    <a class="ff-brand" href="fotok.html" data-link>
+      <img src="assets/sportbal/cimer.png" alt="">
+      <span><b>Fotófal</b><span>Moderálás</span></span>
+    </a>
+    <nav class="ff-nav">
+      <a href="fotok.html" data-link>Fotófal</a>
+      <a href="kivetito.html" data-link class="hide-sm">Kivetítő</a>
+      <a href="asztalkartya.html" data-link class="hide-sm">Asztalkártya</a>
+      <a href="szavazas-admin.html" data-link>Az est díjai</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="nincs" hidden><div class="ff-note" style="margin-top:40px"><b>A fotófal még nincs beállítva.</b> A beállítás lépései a <code>supabase/BEALLITAS.md</code> fájlban vannak. Kipróbálás: <a href="fotok-admin.html?demo">bemutató mód</a>.</div></div>
+
+  <form class="adm-login" id="login" hidden>
+    <h1>Moderálás</h1>
+    <p>Csak a fotófal kezelőjének.</p>
+    <div class="ff-field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+    <div class="ff-field"><label for="jelszo">Jelszó</label><input id="jelszo" type="password" autocomplete="current-password" required></div>
+    <div class="ff-actions"><button class="btn btn-gold" type="submit">Belépés</button><span class="ff-msg" id="login-msg" role="alert"></span></div>
+  </form>
+
+  <div id="panel" hidden>
+    <div class="adm-bar">
+      <h1>Moderálás</h1>
+      <div class="r">
+        <button class="btn btn-sm" type="button" id="zip">Látható fotók letöltése (ZIP)</button>
+        <button class="btn btn-sm" type="button" id="kilep">Kilépés</button>
+      </div>
+    </div>
+
+    <form class="adm-set" id="beall">
+      <div>
+        <label class="sw"><input type="checkbox" id="b-nyitva"> Feltöltés nyitva</label>
+        <small>Kikapcsolva senki nem tud új képet feltölteni.</small>
+      </div>
+      <div>
+        <label class="sw"><input type="checkbox" id="b-jovahagyas"> Előzetes jóváhagyás</label>
+        <small>Bekapcsolva az új képek csak a te jóváhagyásod után jelennek meg.</small>
+      </div>
+      <div class="ff-field">
+        <label for="b-kod">Bálkód (üres = nem kell)</label>
+        <input id="b-kod" maxlength="40" autocomplete="off" placeholder="pl. HARKANY2027">
+      </div>
+      <button class="btn btn-gold btn-sm" type="submit">Mentés</button>
+      <span class="ff-msg" id="beall-msg" role="status"></span>
+    </form>
+
+    <div class="adm-stats">
+      <div class="ff-tabs" role="group" aria-label="Szűrés" id="szuro">
+        <button type="button" data-sz="fuggo" aria-pressed="false">Jóváhagyásra vár</button>
+        <button type="button" data-sz="lathato" aria-pressed="false">Látható</button>
+        <button type="button" data-sz="rejtett" aria-pressed="false">Rejtett</button>
+        <button type="button" data-sz="mind" aria-pressed="true">Mind</button>
+      </div>
+      <div class="r"><button class="btn btn-sm" type="button" id="mind-ok" hidden>Mind jóváhagyása</button> <span class="adm-prog" id="prog" aria-live="polite"></span></div>
+    </div>
+
+    <div class="adm-grid" id="lista"></div>
+  </div>
+</main>
+
+<div class="ff-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/fotofal/vendor/supabase-2.120.1.js"></script>
+<script src="assets/fotofal/config.js?v=20261218f"></script>
+<script src="assets/fotofal/core.js?v=20261218f"></script>
+<script src="assets/fotofal/zip.js?v=20261218f"></script>
+<script src="assets/fotofal/admin.js?v=20261218f"></script>
+</body>
+</html>
