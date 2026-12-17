@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 document.documentElement.classList.add('js');
-const head=document.querySelector('.sitehead');if(head){const onScroll=()=>head.classList.toggle('scrolled',scrollY>12);addEventListener('scroll',onScroll,{passive:true});onScroll();}
+const head=document.querySelector('.sitehead');if(head){const wide=matchMedia('(min-width:1101px)');let on=false,tick=false;const set=v=>{if(v!==on){on=v;head.classList.toggle('scrolled',v);}};const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;if(!wide.matches){set(false);return;}const y=scrollY;if(!on&&y>80)set(true);else if(on&&y<8)set(false);});};addEventListener('scroll',onScroll,{passive:true});wide.addEventListener('change',onScroll);onScroll();}
 const menu=document.querySelector('.menu'),nav=document.querySelector('.nav');
 if(menu&&nav){const setMenu=(open)=>{menu.setAttribute('aria-expanded',String(open));nav.dataset.open=String(open);};setMenu(false);menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus();}});matchMedia('(min-width:1101px)').addEventListener('change',e=>{if(e.matches)setMenu(false);});}
 const filter=document.querySelector('[data-filter]'),search=document.querySelector('[data-search]'),getItems=()=>[...document.querySelectorAll('[data-item]')],count=document.querySelector('[data-count]');

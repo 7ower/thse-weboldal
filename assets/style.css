@@ -314,3 +314,22 @@ background:radial-gradient(60% 75% at 74% 42%,#d11a24 0,#a3101a 30%,transparent 
 @media(max-width:860px){.hx-bg .hx-crest{width:min(115vw,560px)}}
 @media(max-width:680px){.hx-next-link,.hx-form,.hx-season>.hx-label{display:none}.hx-next-when{font-size:.92rem}.hx-actions{flex-wrap:nowrap;gap:.5rem}.hx-actions .hbtn{font-size:.92rem;white-space:nowrap;padding:.6rem .8rem;gap:.4rem}.hx-next-teams{margin:.1rem 0 .15rem}}
 @media(max-height:640px) and (min-width:681px){.hx{padding-top:.8rem}.hx-board{margin-top:.8rem}}
+
+/* mobil stabilitás: nincs blend-mode, backdrop-filter, méretváltó fejléc */
+.sitehead{-webkit-backdrop-filter:none;backdrop-filter:none}
+.hx-board{-webkit-backdrop-filter:none;backdrop-filter:none;background:#22050a}
+.hx-bg{contain:paint}
+.hx-bg .hx-crest img{mix-blend-mode:normal;filter:none;opacity:.5;animation:none}
+@media(prefers-reduced-motion:no-preference) and (min-width:1101px){.hx-bg .hx-crest img{animation:crestbg2 1.6s ease both}@keyframes crestbg2{from{opacity:0}to{opacity:.5}}}
+@media(max-width:1100px){.sitehead .navwrap,.sitehead .brand img{transition:none}.hx-text>*{animation:none}.hx-rings use{animation:none}}
+@media(max-width:860px){.hx-bg .hx-crest img{opacity:.36}}
+/* csapatkép */
+.hteam{background:#1a0306}
+.hteam-fig{position:relative;margin:0}
+.hteam-fig img{width:100%;height:auto;aspect-ratio:3/2;max-height:88vh;object-fit:cover;object-position:center 40%}
+.hteam-fig:after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(180deg,transparent,#1a0306f0);pointer-events:none}
+.hteam-cap{position:absolute;left:0;right:0;bottom:clamp(1.2rem,4vw,3rem);margin:auto;z-index:1;display:flex;align-items:flex-end;gap:.6rem 2rem;flex-wrap:wrap;color:#fff}
+.hteam-cap h2{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.9;margin:0;letter-spacing:0}
+.hteam-cap p{margin:0 auto .3rem 0;color:#f2dcdf;font-weight:600}
+@media(max-width:680px){.hteam-fig:after{height:70%}.hteam-cap{position:static;padding:1.2rem 0 1.6rem;background:#1a0306}.hteam-fig:after{display:none}.hteam-cap p{flex-basis:100%}}
+.teamphoto{margin:0}.teamphoto img{width:100%;border-radius:var(--radius);box-shadow:0 14px 34px #2a1d2426}.teamphoto figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem}
