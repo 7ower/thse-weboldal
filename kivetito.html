@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kivetítő – Fotófal – VI. Taktaharkányi Sportbál</title>
+<meta name="theme-color" content="#0A1518">
+<link rel="icon" type="image/png" href="assets/sportbal/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Great+Vibes&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--bg:#0A1518;--gold:#D6B06A;--cream:#F2EADB;--muted:#A9B8B8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050B0D;color:var(--cream);font-family:'Inter',system-ui,sans-serif;overflow:hidden}
+body.idle{cursor:none}
+.layer{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.layer.on{opacity:1}
+.layer .bg{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(40px) brightness(.35) saturate(1.2)}
+.layer .ph{position:absolute;inset:3vh 3vw 3vh 3vw;display:flex;align-items:center;justify-content:center}
+.layer .ph img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 30px 90px rgba(0,0,0,.6);transform:scale(1);transition:transform 9s linear}
+.layer.on .ph img{transform:scale(1.035)}
+.brand{position:absolute;top:3vh;left:3vw;z-index:5;display:flex;align-items:center;gap:1.2vw;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.brand img{width:3.4vw;min-width:36px;height:auto}
+.brand b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(22px,2.4vw,46px);letter-spacing:.03em;line-height:1}
+.brand span{display:block;font-family:'Great Vibes',cursive;font-size:clamp(26px,2.8vw,54px);color:var(--gold);line-height:.9}
+.cap{position:absolute;left:3vw;bottom:3.5vh;z-index:5;max-width:56vw;background:rgba(5,11,13,.72);border-left:3px solid var(--gold);padding:1.2vh 1.4vw;opacity:0;transform:translateY(10px);transition:opacity .6s .5s,transform .6s .5s}
+.cap.on{opacity:1;transform:none}
+.cap .uj{display:inline-block;background:var(--gold);color:var(--bg);font-weight:700;font-size:clamp(11px,.9vw,16px);letter-spacing:.12em;text-transform:uppercase;padding:.2em .6em;margin-bottom:.5vh}
+.cap b{display:block;font-size:clamp(16px,1.5vw,30px);font-weight:600}
+.cap p{margin:.3vh 0 0;font-size:clamp(14px,1.25vw,26px);color:#DCE3E1}
+.qr{position:absolute;right:2.5vw;bottom:3vh;z-index:5;background:rgba(5,11,13,.82);border:1px solid rgba(214,176,106,.45);padding:1.4vh 1.2vw;display:flex;align-items:center;gap:1.2vw;max-width:36vw}
+.qr .code{width:clamp(110px,11vw,230px);background:#fff;padding:6px}
+.qr .code svg{display:block;width:100%;height:auto}
+.qr h2{margin:0;font-family:'Great Vibes',cursive;font-weight:400;color:var(--gold);font-size:clamp(28px,2.6vw,54px);line-height:1}
+.qr p{margin:.6vh 0 0;font-size:clamp(13px,1.05vw,22px);color:var(--cream);line-height:1.35}
+.qr p.url{font-family:'Bebas Neue',sans-serif;letter-spacing:.06em;font-size:clamp(16px,1.4vw,30px);color:var(--gold)}
+.qr .n{margin-top:.6vh;font-size:clamp(12px,.9vw,18px);color:var(--muted)}
+.empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:3vh;background:radial-gradient(1200px 600px at 50% 0%,rgba(214,176,106,.12),transparent 60%),var(--bg)}
+.empty.on{display:flex}
+.empty h1{margin:0;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(60px,7vw,140px);color:var(--gold);line-height:1}
+.empty p{margin:0;font-size:clamp(18px,1.8vw,36px)}
+.empty .code{width:clamp(200px,22vw,420px);background:#fff;padding:12px}
+.empty .code svg{display:block;width:100%;height:auto}
+.empty .url{font-family:'Bebas Neue',sans-serif;letter-spacing:.06em;color:var(--gold);font-size:clamp(24px,2.4vw,48px)}
+.hint{position:absolute;top:3vh;right:3vw;z-index:6;font-size:13px;color:var(--muted);background:rgba(5,11,13,.7);padding:8px 12px;transition:opacity .5s}
+body.idle .hint{opacity:0}
+.demo{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:7;background:var(--gold);color:var(--bg);font-size:12px;font-weight:700;padding:4px 10px;letter-spacing:.08em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.layer,.layer .ph img,.cap{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="layer" id="l0"><div class="bg"></div><div class="ph"><img alt=""></div></div>
+<div class="layer" id="l1"><div class="bg"></div><div class="ph"><img alt=""></div></div>
+
+<div class="brand"><img src="assets/sportbal/cimer.png" alt=""><div><b>VI. Taktaharkányi</b><span>Sportbál</span></div></div>
+<div class="cap" id="cap"></div>
+
+<aside class="qr" id="qr" hidden>
+  <div class="code" id="qr-kod"></div>
+  <div>
+    <h2>Töltsd fel te is!</h2>
+    <p>Olvasd be a kódot, és a fotód pár másodperc múlva itt lesz a kivetítőn.</p>
+    <p class="url" id="qr-url"></p>
+    <div class="n" id="szam"></div>
+  </div>
+</aside>
+
+<div class="empty" id="ures">
+  <h1>Fotófal</h1>
+  <div class="code" id="ures-kod"></div>
+  <p>Olvasd be a kódot, és töltsd fel az este legjobb pillanatait!</p>
+  <div class="url" id="ures-url"></div>
+</div>
+
+<div class="hint" id="hint">Kattints a teljes képernyőhöz · F: teljes képernyő · →: következő</div>
+
+<script src="assets/fotofal/vendor/supabase-2.120.1.js"></script>
+<script src="assets/fotofal/vendor/qrcode.min.js"></script>
+<script src="assets/fotofal/config.js?v=20261218f"></script>
+<script src="assets/fotofal/core.js?v=20261218f"></script>
+<script src="assets/fotofal/kivetito.js?v=20261218f"></script>
+</body>
+</html>
