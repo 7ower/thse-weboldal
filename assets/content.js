@@ -25,6 +25,7 @@
     });
   }
   var here = (location.pathname.split('/').pop() || 'index.html');
+  if (here === 'merkozes.html') here = 'merkozesek.html';
 
   /* ---- Menü ---- */
   function renderMenu(data) {

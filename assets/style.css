@@ -334,3 +334,13 @@ background:radial-gradient(60% 75% at 74% 42%,#d11a24 0,#a3101a 30%,transparent 
 .hteam-cap p{margin:0 auto .3rem 0;color:#f2dcdf;font-weight:600}
 @media(max-width:680px){.hteam-fig:after{height:70%}.hteam-cap{position:static;padding:1.2rem 0 1.6rem;background:#1a0306}.hteam-fig:after{display:none}.hteam-cap p{flex-basis:100%}}
 .teamphoto{margin:0}.teamphoto img{width:100%;border-radius:var(--radius);box-shadow:0 14px 34px #2a1d2426}.teamphoto figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem}
+/* ---- Egy mérkőzés oldala ---- */
+.md-actions .md-open{min-height:44px;padding:.55rem 1rem}.md-actions{padding-top:.8rem}
+.matchhero h1{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .6em;font-size:clamp(1.8rem,4.4vw,3.4rem)}.mh-team.us{color:var(--gold)}
+.mh-score{background:#fff;color:var(--ink);border-radius:12px;padding:.05em .4em;font-weight:900}.mh-score.upcoming{background:var(--gold);color:#2c2020;font-size:.7em}
+.mh-back{display:inline-flex;min-height:44px;align-items:center;color:#efe2dc;font-weight:700;text-decoration:none;margin-bottom:.6rem}.mh-back:hover{color:var(--gold)}
+.matchhero p .rbadge{vertical-align:middle;margin-left:.2rem;font-size:.75rem}
+.single .md-body{border-top:0;padding:0}.single-actions{margin-top:1.5rem;border-top:1px solid var(--line)}
+.mh-navs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}.mh-nav{display:flex;flex-direction:column;gap:.2rem;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;text-decoration:none;color:var(--ink);background:#fff}.mh-nav:hover{border-color:var(--gold);box-shadow:0 6px 18px #2a1d2414}.mh-nav span{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}.mh-nav.next{text-align:right}
+@media(max-width:680px){.mh-navs{grid-template-columns:1fr}.mh-nav.next{text-align:left}.matchhero h1{flex-direction:column;align-items:flex-start}}
+.evlist .ev{background:none}
