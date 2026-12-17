@@ -137,6 +137,13 @@ content:
         type: string
         description: A kapcsolati űrlap ezzel küldi az üzeneteket. A kulcsot a web3forms.com e-mailben küldi el.
 
+  - name: merkozesek_adat
+    label: "Mérkőzések és tabella (adatfájl)"
+    type: file
+    path: data/merkozesek.json
+    format: code
+    description: Az idény összes mérkőzése és a tabella. Eredmény formátuma "hazai-vendég", pl. "2-1". Hetente automatikusan frissül.
+
   # ---- Oldalak szerkesztése közvetlenül (HTML-kód) ----
   - name: oldal_fooldal
     label: "Oldal (HTML): Főoldal"

@@ -1,0 +1,1283 @@
+{
+ "_leiras": "A Mérkőzések oldal és a főoldal ebből a fájlból dolgozik. Eredmény formátuma: \"hazai-vendég\" (pl. \"2-1\"); lejátszatlan meccsnél hagyd el az eredmeny mezőt.",
+ "ideny": "2026/27",
+ "bajnoksag": "BAZ vármegyei II. osztály, Kelet",
+ "csapat": "Taktaharkányi SE",
+ "frissitve": "2026-12-17",
+ "tabella": {
+  "cim": "12. forduló utáni állás",
+  "megjegyzes": "Őszi zárás: a 13. forduló és a pótmérkőzések után az éllovas Erdőhorváti SC 37, a THSE 31, a Tokaj FC 28 ponttal áll; a csapat a második helyen telel.",
+  "sorok": [
+   {
+    "csapat": "Erdőhorváti SC",
+    "m": 12,
+    "gy": 11,
+    "d": 1,
+    "v": 0,
+    "golok": "44-7",
+    "p": 34
+   },
+   {
+    "csapat": "Taktaharkányi SE",
+    "m": 12,
+    "gy": 10,
+    "d": 1,
+    "v": 1,
+    "golok": "35-13",
+    "p": 31
+   },
+   {
+    "csapat": "Tokaj FC",
+    "m": 11,
+    "gy": 7,
+    "d": 3,
+    "v": 1,
+    "golok": "43-12",
+    "p": 24
+   },
+   {
+    "csapat": "Pácin SE",
+    "m": 11,
+    "gy": 6,
+    "d": 3,
+    "v": 2,
+    "golok": "51-17",
+    "p": 21
+   },
+   {
+    "csapat": "Mádi FC",
+    "m": 12,
+    "gy": 6,
+    "d": 2,
+    "v": 4,
+    "golok": "37-26",
+    "p": 20
+   },
+   {
+    "csapat": "Pálháza FC",
+    "m": 10,
+    "gy": 5,
+    "d": 1,
+    "v": 4,
+    "golok": "37-22",
+    "p": 16
+   },
+   {
+    "csapat": "Tiszaladány KSIE",
+    "m": 11,
+    "gy": 5,
+    "d": 1,
+    "v": 5,
+    "golok": "41-30",
+    "p": 16
+   },
+   {
+    "csapat": "RSE II. Encs",
+    "m": 12,
+    "gy": 4,
+    "d": 4,
+    "v": 4,
+    "golok": "29-26",
+    "p": 16
+   },
+   {
+    "csapat": "Ináncs KSE",
+    "m": 12,
+    "gy": 4,
+    "d": 3,
+    "v": 5,
+    "golok": "28-34",
+    "p": 15
+   },
+   {
+    "csapat": "Taktaszada KSE",
+    "m": 12,
+    "gy": 3,
+    "d": 2,
+    "v": 7,
+    "golok": "31-38",
+    "p": 11
+   },
+   {
+    "csapat": "Garadna-Talentum SC",
+    "m": 12,
+    "gy": 3,
+    "d": 2,
+    "v": 7,
+    "golok": "25-37",
+    "p": 11
+   },
+   {
+    "csapat": "Gönc VSE",
+    "m": 12,
+    "gy": 2,
+    "d": 2,
+    "v": 8,
+    "golok": "27-56",
+    "p": 8
+   },
+   {
+    "csapat": "Telkibánya",
+    "m": 11,
+    "gy": 1,
+    "d": 3,
+    "v": 7,
+    "golok": "15-39",
+    "p": 6
+   },
+   {
+    "csapat": "Karcsa LSE",
+    "m": 12,
+    "gy": 0,
+    "d": 0,
+    "v": 12,
+    "golok": "16-102",
+    "p": 0
+   }
+  ]
+ },
+ "merkozesek": [
+  {
+   "fordulo": 1,
+   "datum": "2026-08-22",
+   "ido": "17:00",
+   "hazai": "Pálháza FC",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Pálháza Sportpálya",
+   "eredmeny": "1-3",
+   "felido": "0-2",
+   "jatekvezeto": "Fercsák András",
+   "asszisztensek": [
+    "Géresi Gábor",
+    "Dobai Márk"
+   ],
+   "golok": [
+    {
+     "perc": 22,
+     "jatekos": "Bilku Imre",
+     "csapat": "thse"
+    },
+    {
+     "perc": 41,
+     "jatekos": "Horváth Martin",
+     "csapat": "thse"
+    },
+    {
+     "perc": 56,
+     "jatekos": "Varga Marcell",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 89,
+     "jatekos": "Vadász Elek",
+     "csapat": "thse"
+    }
+   ],
+   "lapok": [
+    {
+     "perc": 53,
+     "lap": "sarga",
+     "jatekos": "Nyírcsák Máté",
+     "csapat": "thse"
+    }
+   ],
+   "kezdo": [
+    "Mátyus Dávid Bendegúz",
+    "Radics Róbert",
+    "Nyírcsák Máté",
+    "Kádas Szabolcs János",
+    "Szűcs Péter",
+    "Horváth Brendon",
+    "Bokor József",
+    "Bilku Imre",
+    "Rontó Krisztián",
+    "Tóth Dávid",
+    "Balázs György"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 40,
+     "be": "Horváth Martin",
+     "ki": "Horváth Brendon"
+    },
+    {
+     "perc": 46,
+     "be": "Vadász Elek",
+     "ki": "Rontó Krisztián"
+    },
+    {
+     "perc": 53,
+     "be": "Márton József",
+     "ki": "Bokor József"
+    },
+    {
+     "perc": 53,
+     "be": "Németh Mihály István",
+     "ki": "Balázs György"
+    },
+    {
+     "perc": 62,
+     "be": "Horváth András",
+     "ki": "Bilku Imre"
+    },
+    {
+     "perc": 90,
+     "be": "Tóth Marcell Zsolt",
+     "ki": "Szűcs Péter"
+    }
+   ]
+  },
+  {
+   "fordulo": 2,
+   "datum": "2026-08-30",
+   "ido": "16:30",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Taktaszada KSE",
+   "helyszin": "Taktaharkány, sportpálya",
+   "eredmeny": "2-1",
+   "felido": "0-0",
+   "jatekvezeto": "Nagy Sándor",
+   "asszisztensek": [
+    "Tóth Patrik",
+    "Lipták Levente"
+   ],
+   "golok": [
+    {
+     "perc": 49,
+     "jatekos": "Vadász Elek",
+     "csapat": "thse"
+    },
+    {
+     "perc": 68,
+     "jatekos": "Jónás Kevin",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 76,
+     "jatekos": "Rontó Krisztián",
+     "csapat": "thse"
+    }
+   ],
+   "lapok": [
+    {
+     "perc": 24,
+     "lap": "sarga",
+     "jatekos": "Horváth Brendon",
+     "csapat": "thse"
+    },
+    {
+     "perc": 37,
+     "lap": "sarga",
+     "jatekos": "Vadászi Gusztáv",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 39,
+     "lap": "sarga",
+     "jatekos": "Horváth András",
+     "csapat": "thse"
+    },
+    {
+     "perc": 50,
+     "lap": "sarga",
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 54,
+     "lap": "sarga",
+     "jatekos": "Jónás Kevin",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 85,
+     "lap": "piros",
+     "jatekos": "Vadászi Előd",
+     "csapat": "ellenfel"
+    }
+   ],
+   "kezdo": [
+    "Mátyus Dávid Bendegúz",
+    "Márton József",
+    "Radics Róbert",
+    "Nyírcsák Máté",
+    "Horváth András",
+    "Szűcs Péter",
+    "Vadász Elek",
+    "Horváth Brendon",
+    "Bilku Imre",
+    "Tóth Dávid",
+    "Balázs György"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 46,
+     "be": "Szabó István Krisztián",
+     "ki": "Balázs György"
+    },
+    {
+     "perc": 60,
+     "be": "Rontó Krisztián",
+     "ki": "Bilku Imre"
+    },
+    {
+     "perc": 73,
+     "be": "Németh Mihály István",
+     "ki": "Horváth Brendon"
+    },
+    {
+     "perc": 86,
+     "be": "Bokor József",
+     "ki": "Szabó István Krisztián"
+    }
+   ]
+  },
+  {
+   "fordulo": 3,
+   "datum": "2026-09-06",
+   "ido": "16:30",
+   "hazai": "Telkibánya",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Telkibánya Sportpálya",
+   "eredmeny": "2-3",
+   "felido": "1-1",
+   "jatekvezeto": "Sohojda Martin",
+   "asszisztensek": [
+    "Dobai Márk",
+    "Ferkó Zsombor Máté"
+   ],
+   "golok": [
+    {
+     "perc": 25,
+     "jatekos": "Szabó Balázs",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 38,
+     "jatekos": "Rontó Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 71,
+     "jatekos": "Tóth Dávid",
+     "csapat": "thse"
+    },
+    {
+     "perc": 72,
+     "jatekos": "Kiss Balázs",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 76,
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    }
+   ],
+   "lapok": [
+    {
+     "perc": 29,
+     "lap": "sarga",
+     "jatekos": "Horváth Martin",
+     "csapat": "thse"
+    },
+    {
+     "perc": 65,
+     "lap": "sarga",
+     "jatekos": "Matisz Kevin Barnabás",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 88,
+     "lap": "piros",
+     "jatekos": "Szabó Zágon",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 92,
+     "lap": "piros",
+     "jatekos": "Sontra Krisztián",
+     "csapat": "ellenfel"
+    }
+   ],
+   "kezdo": [
+    "Lechner István",
+    "Márton József",
+    "Radics Róbert",
+    "Németh Mihály István",
+    "Szűcs Péter",
+    "Vadász Elek",
+    "Szabó István Krisztián",
+    "Bokor József",
+    "Rontó Krisztián",
+    "Tóth Dávid",
+    "Horváth Martin"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 46,
+     "be": "Bilku Imre",
+     "ki": "Németh Mihály István"
+    },
+    {
+     "perc": 66,
+     "be": "Balázs György",
+     "ki": "Szűcs Péter"
+    },
+    {
+     "perc": 81,
+     "be": "Kádas Szabolcs János",
+     "ki": "Rontó Krisztián"
+    }
+   ]
+  },
+  {
+   "fordulo": 4,
+   "datum": "2026-09-13",
+   "ido": "16:00",
+   "hazai": "Garadna-Talentum SC",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Garadna Sportpálya",
+   "eredmeny": "1-8",
+   "felido": "1-4",
+   "jatekvezeto": "Hullár Gergely",
+   "asszisztensek": [
+    "Lakatos László",
+    "Barnóczki Nóra"
+   ],
+   "golok": [
+    {
+     "perc": 13,
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 25,
+     "jatekos": "Galyas János",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 32,
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 34,
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 42,
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 60,
+     "jatekos": "Vadász Elek",
+     "csapat": "thse"
+    },
+    {
+     "perc": 77,
+     "jatekos": "Bilku Imre",
+     "csapat": "thse"
+    },
+    {
+     "perc": 78,
+     "jatekos": "Németh Mihály István",
+     "csapat": "thse"
+    },
+    {
+     "perc": 83,
+     "jatekos": "Rontó Krisztián",
+     "csapat": "thse"
+    }
+   ],
+   "lapok": [
+    {
+     "perc": 10,
+     "lap": "sarga",
+     "jatekos": "Horváth Gábor",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 89,
+     "lap": "sarga",
+     "jatekos": "Galyas Roland",
+     "csapat": "ellenfel"
+    }
+   ],
+   "kezdo": [
+    "Lechner István",
+    "Márton József",
+    "Radics Róbert",
+    "Nyírcsák Máté",
+    "Kádas Szabolcs János",
+    "Horváth Martin",
+    "Vadász Elek",
+    "Szabó István Krisztián",
+    "Bilku Imre",
+    "Tóth Dávid",
+    "Balázs György"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 57,
+     "be": "Zvekán Tamás",
+     "ki": "Kádas Szabolcs János"
+    },
+    {
+     "perc": 60,
+     "be": "Horváth Brendon",
+     "ki": "Horváth Martin"
+    },
+    {
+     "perc": 65,
+     "be": "Rontó Krisztián",
+     "ki": "Balázs György"
+    },
+    {
+     "perc": 73,
+     "be": "Bokor József",
+     "ki": "Vadász Elek"
+    },
+    {
+     "perc": 77,
+     "be": "Németh Mihály István",
+     "ki": "Szabó István Krisztián"
+    },
+    {
+     "perc": 77,
+     "be": "Tóth László",
+     "ki": "Nyírcsák Máté"
+    }
+   ]
+  },
+  {
+   "fordulo": 5,
+   "datum": "2026-09-20",
+   "ido": "16:00",
+   "hazai": "Ináncs KSE",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Encs Városi Sportközpont",
+   "eredmeny": "2-3",
+   "felido": "1-2",
+   "jatekvezeto": "Kalló Zsolt",
+   "asszisztensek": [
+    "Solymosi András",
+    "Sinkovicz Áron"
+   ],
+   "golok": [
+    {
+     "perc": 32,
+     "jatekos": "Gulyás Szabolcs",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 33,
+     "jatekos": "Bilku Imre",
+     "csapat": "thse"
+    },
+    {
+     "perc": 40,
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 50,
+     "jatekos": "Gulyás Szabolcs",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 71,
+     "jatekos": "Tóth Dávid",
+     "csapat": "thse"
+    }
+   ],
+   "lapok": [
+    {
+     "perc": 76,
+     "lap": "sarga",
+     "jatekos": "Mika Dávid",
+     "csapat": "ellenfel"
+    }
+   ],
+   "kezdo": [
+    "Lechner István",
+    "Márton József",
+    "Radics Róbert",
+    "Nyírcsák Máté",
+    "Kádas Szabolcs János",
+    "Vadász Elek",
+    "Horváth Brendon",
+    "Szabó István Krisztián",
+    "Bilku Imre",
+    "Tóth Dávid",
+    "Balázs György"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 46,
+     "be": "Szűcs Péter",
+     "ki": "Balázs György"
+    },
+    {
+     "perc": 58,
+     "be": "Zvekán Tamás",
+     "ki": "Kádas Szabolcs János"
+    },
+    {
+     "perc": 65,
+     "be": "Németh Mihály István",
+     "ki": "Horváth Brendon"
+    },
+    {
+     "perc": 80,
+     "be": "Bokor József",
+     "ki": "Németh Mihály István"
+    },
+    {
+     "perc": 90,
+     "be": "Kádár Levente",
+     "ki": "Szabó István Krisztián"
+    }
+   ]
+  },
+  {
+   "fordulo": 6,
+   "datum": "2026-09-27",
+   "ido": "",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Karcsa LSE",
+   "helyszin": "Taktaharkány, sportpálya",
+   "eredmeny": "3-0",
+   "megjegyzes": "A mérkőzésről nem készült részletes jegyzőkönyv (gólszerzők, összeállítás nélkül)."
+  },
+  {
+   "fordulo": 7,
+   "datum": "2026-10-04",
+   "ido": "15:00",
+   "hazai": "Tokaj FC",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Tokaj FC Sporttelep",
+   "eredmeny": "2-4",
+   "felido": "2-2",
+   "jatekvezeto": "Bujnóczki Bence",
+   "asszisztensek": [
+    "Varga I. Zoltán",
+    "Solymosi András"
+   ],
+   "golok": [
+    {
+     "perc": 12,
+     "jatekos": "Bacsi Krisztián Roland",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 14,
+     "jatekos": "Villás Dominik Ruben",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 26,
+     "jatekos": "Vadász Elek",
+     "csapat": "thse"
+    },
+    {
+     "perc": 45,
+     "jatekos": "Horváth Brendon",
+     "csapat": "thse"
+    },
+    {
+     "perc": 68,
+     "jatekos": "Nyírcsák Máté",
+     "csapat": "thse"
+    },
+    {
+     "perc": 83,
+     "jatekos": "Vadász Elek",
+     "csapat": "thse"
+    }
+   ],
+   "lapok": [
+    {
+     "perc": 26,
+     "lap": "sarga",
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 29,
+     "lap": "sarga",
+     "jatekos": "Gulyás István Krisztián",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 53,
+     "lap": "sarga",
+     "jatekos": "Horváth András",
+     "csapat": "thse"
+    },
+    {
+     "perc": 87,
+     "lap": "sarga",
+     "jatekos": "Szűcs Bence",
+     "csapat": "ellenfel"
+    }
+   ],
+   "kezdo": [
+    "Lechner István",
+    "Márton József",
+    "Radics Róbert",
+    "Nyírcsák Máté",
+    "Kádas Szabolcs János",
+    "Szűcs Péter",
+    "Vadász Elek",
+    "Horváth Brendon",
+    "Szabó István Krisztián",
+    "Rontó Krisztián",
+    "Tóth Dávid"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 46,
+     "be": "Horváth András",
+     "ki": "Kádas Szabolcs János"
+    },
+    {
+     "perc": 48,
+     "be": "Horváth Martin",
+     "ki": "Horváth Brendon"
+    },
+    {
+     "perc": 65,
+     "be": "Balázs György",
+     "ki": "Rontó Krisztián"
+    },
+    {
+     "perc": 78,
+     "be": "Bokor Ákos József",
+     "ki": "Szabó István Krisztián"
+    },
+    {
+     "perc": 87,
+     "be": "Bokor József",
+     "ki": "Vadász Elek"
+    },
+    {
+     "perc": 89,
+     "be": "Tóth László",
+     "ki": "Szűcs Péter"
+    }
+   ]
+  },
+  {
+   "fordulo": 8,
+   "datum": "2026-10-11",
+   "ido": "15:00",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Erdőhorváti SC",
+   "helyszin": "Taktaharkány, sportpálya",
+   "eredmeny": "0-3",
+   "felido": "0-2",
+   "jatekvezeto": "Kujbus László",
+   "asszisztensek": [
+    "Kalló Zsolt",
+    "Bejó Dávid"
+   ],
+   "golok": [
+    {
+     "perc": 4,
+     "jatekos": "Kazsimér Bence",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 22,
+     "jatekos": "Mahalek Alex",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 72,
+     "jatekos": "Tiszai Gergő",
+     "csapat": "ellenfel"
+    }
+   ],
+   "lapok": [
+    {
+     "perc": 7,
+     "lap": "sarga",
+     "jatekos": "Bandor Rodrigó",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 13,
+     "lap": "sarga",
+     "jatekos": "Tóth Dávid",
+     "csapat": "thse"
+    },
+    {
+     "perc": 20,
+     "lap": "sarga",
+     "jatekos": "Radics Róbert",
+     "csapat": "thse"
+    },
+    {
+     "perc": 30,
+     "lap": "sarga",
+     "jatekos": "Vadász Elek",
+     "csapat": "thse"
+    },
+    {
+     "perc": 68,
+     "lap": "sarga",
+     "jatekos": "Szűcs Péter",
+     "csapat": "thse"
+    },
+    {
+     "perc": 88,
+     "lap": "sarga",
+     "jatekos": "Czibóka Roland",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 90,
+     "lap": "sarga",
+     "jatekos": "Mahalek Alex",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 90,
+     "lap": "piros",
+     "jatekos": "Bokor Ákos József",
+     "csapat": "thse"
+    }
+   ],
+   "kezdo": [
+    "Lechner István",
+    "Márton József",
+    "Radics Róbert",
+    "Nyírcsák Máté",
+    "Kádas Szabolcs János",
+    "Szűcs Péter",
+    "Vadász Elek",
+    "Horváth Brendon",
+    "Szabó István Krisztián",
+    "Rontó Krisztián",
+    "Tóth Dávid"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 46,
+     "be": "Horváth András",
+     "ki": "Rontó Krisztián"
+    },
+    {
+     "perc": 46,
+     "be": "Balázs György",
+     "ki": "Kádas Szabolcs János"
+    },
+    {
+     "perc": 61,
+     "be": "Németh Mihály István",
+     "ki": "Horváth Brendon"
+    },
+    {
+     "perc": 66,
+     "be": "Bokor József",
+     "ki": "Nyírcsák Máté"
+    },
+    {
+     "perc": 74,
+     "be": "Kádár Levente",
+     "ki": "Tóth Dávid"
+    },
+    {
+     "perc": 76,
+     "be": "Bokor Ákos József",
+     "ki": "Szűcs Péter"
+    }
+   ]
+  },
+  {
+   "fordulo": 9,
+   "datum": "2026-10-18",
+   "ido": "14:30",
+   "hazai": "Gönc VSE",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Gönc, Dr. Puskás László Sporttelep",
+   "eredmeny": "1-6",
+   "jatekvezeto": "Gyüre Levente",
+   "asszisztensek": [
+    "Lajkó Norbert",
+    "Barnóczki Nóra"
+   ]
+  },
+  {
+   "fordulo": 10,
+   "datum": "2026-10-24",
+   "ido": "14:30",
+   "hazai": "Mádi FC",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Mád, sportpálya",
+   "eredmeny": "0-0",
+   "felido": "0-0",
+   "jatekvezeto": "Balogh Tamás",
+   "asszisztensek": [
+    "Soltész István",
+    "Tóth Zsolt"
+   ],
+   "lapok": [
+    {
+     "perc": 22,
+     "lap": "sarga",
+     "jatekos": "Klenyár Péter",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 29,
+     "lap": "sarga",
+     "jatekos": "Horváth Csaba Dominik",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 29,
+     "lap": "sarga",
+     "jatekos": "Németh Mihály István",
+     "csapat": "thse"
+    },
+    {
+     "perc": 60,
+     "lap": "sarga",
+     "jatekos": "Kádas Norbert",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 72,
+     "lap": "sarga",
+     "jatekos": "Zvekán Tamás",
+     "csapat": "thse"
+    },
+    {
+     "perc": 87,
+     "lap": "sarga",
+     "jatekos": "Jámbor Soma",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 93,
+     "lap": "sarga",
+     "jatekos": "Balázs György",
+     "csapat": "thse"
+    }
+   ],
+   "kezdo": [
+    "Lechner István",
+    "Márton József",
+    "Radics Róbert",
+    "Nyírcsák Máté",
+    "Szűcs Péter",
+    "Németh Mihály István",
+    "Szabó István Krisztián",
+    "Bokor József",
+    "Zvekán Tamás",
+    "Balázs György",
+    "Tóth Dávid"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 12,
+     "be": "Demeter Márk",
+     "ki": "Tóth Dávid"
+    },
+    {
+     "perc": 52,
+     "be": "Horváth Brendon",
+     "ki": "Németh Mihály István"
+    },
+    {
+     "perc": 52,
+     "be": "Rontó Krisztián",
+     "ki": "Szűcs Péter"
+    }
+   ]
+  },
+  {
+   "fordulo": 11,
+   "datum": "2026-10-31",
+   "ido": "13:00",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "RSE II. Encs",
+   "helyszin": "Taktaharkány, sportpálya",
+   "eredmeny": "2-0",
+   "felido": "0-0",
+   "jatekvezeto": "Kovács Attila",
+   "asszisztensek": [
+    "Ebergényi Zoltán",
+    "Turi Ádám"
+   ],
+   "golok": [
+    {
+     "perc": 74,
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 85,
+     "jatekos": "Horváth Brendon",
+     "csapat": "thse"
+    }
+   ],
+   "kezdo": [
+    "Lechner István",
+    "Márton József",
+    "Radics Róbert",
+    "Nyírcsák Máté",
+    "Németh Mihály István",
+    "Horváth Brendon",
+    "Szabó István Krisztián",
+    "Bokor József",
+    "Tóth László",
+    "Demeter Márk",
+    "Balázs György"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 46,
+     "be": "Bilku Imre",
+     "ki": "Németh Mihály István"
+    },
+    {
+     "perc": 48,
+     "be": "Rontó Krisztián",
+     "ki": "Bilku Imre"
+    },
+    {
+     "perc": 65,
+     "be": "Kádár Levente",
+     "ki": "Demeter Márk"
+    },
+    {
+     "perc": 89,
+     "be": "Mátyus Dávid Bendegúz",
+     "ki": "Szabó István Krisztián"
+    }
+   ]
+  },
+  {
+   "fordulo": 12,
+   "datum": "2026-11-08",
+   "ido": "13:00",
+   "hazai": "Tiszaladány KSIE",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Tiszaladány Sportpálya",
+   "eredmeny": "0-1",
+   "felido": "0-1",
+   "jatekvezeto": "Császár Kristóf",
+   "asszisztensek": [
+    "Soltész István",
+    "Tóth Patrik"
+   ],
+   "golok": [
+    {
+     "perc": 30,
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    }
+   ],
+   "lapok": [
+    {
+     "perc": 20,
+     "lap": "sarga",
+     "jatekos": "Szabó István Krisztián",
+     "csapat": "thse"
+    },
+    {
+     "perc": 31,
+     "lap": "sarga",
+     "jatekos": "Juhász Ferenc",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 39,
+     "lap": "sarga",
+     "jatekos": "Szükösdi László",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 45,
+     "lap": "sarga",
+     "jatekos": "Kiss Tamás Lajos",
+     "csapat": "ellenfel"
+    },
+    {
+     "perc": 78,
+     "lap": "sarga",
+     "jatekos": "Horváth Brendon",
+     "csapat": "thse"
+    },
+    {
+     "perc": 87,
+     "lap": "sarga",
+     "jatekos": "Németh Mihály István",
+     "csapat": "thse"
+    }
+   ],
+   "kezdo": [
+    "Lechner István",
+    "Márton József",
+    "Radics Róbert",
+    "Nyírcsák Máté",
+    "Horváth Brendon",
+    "Németh Mihály István",
+    "Balázs György",
+    "Szabó István Krisztián",
+    "Zvekán Tamás",
+    "Bokor József",
+    "Kádár Levente"
+   ],
+   "edzo": "Fazekas Péter",
+   "cserek": [
+    {
+     "perc": 53,
+     "be": "Szűcs Péter",
+     "ki": "Balázs György"
+    },
+    {
+     "perc": 70,
+     "be": "Tóth László",
+     "ki": "Zvekán Tamás"
+    },
+    {
+     "perc": 78,
+     "be": "Demeter Márk",
+     "ki": "Horváth Brendon"
+    },
+    {
+     "perc": 88,
+     "be": "Mátyus Dávid Bendegúz",
+     "ki": "Németh Mihály István"
+    }
+   ]
+  },
+  {
+   "fordulo": 13,
+   "datum": "2027-02-28",
+   "ido": "14:00",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Pácin SE",
+   "helyszin": "Taktaharkány, sportpálya",
+   "megjegyzes": "Az őszről elhalasztott 13. fordulós mérkőzés új időpontja."
+  },
+  {
+   "fordulo": 14,
+   "datum": "2027-03-14",
+   "ido": "14:30",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Pálháza FC",
+   "helyszin": "Taktaharkány, sportpálya"
+  },
+  {
+   "fordulo": 15,
+   "datum": "2027-03-20",
+   "ido": "15:00",
+   "hazai": "Taktaszada KSE",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Taktaszada Sportpálya"
+  },
+  {
+   "fordulo": 16,
+   "datum": "2027-03-28",
+   "ido": "16:00",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Telkibánya",
+   "helyszin": "Taktaharkány, sportpálya"
+  },
+  {
+   "fordulo": 17,
+   "datum": "2027-04-04",
+   "ido": "16:30",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Garadna-Talentum SC",
+   "helyszin": "Taktaharkány, sportpálya"
+  },
+  {
+   "fordulo": 18,
+   "datum": "2027-04-11",
+   "ido": "16:30",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Ináncs KSE",
+   "helyszin": "Taktaharkány, sportpálya"
+  },
+  {
+   "fordulo": 19,
+   "datum": "2027-04-17",
+   "ido": "16:30",
+   "hazai": "Karcsa LSE",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Karcsai Sportpálya"
+  },
+  {
+   "fordulo": 20,
+   "datum": "2027-04-25",
+   "ido": "17:00",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Tokaj FC",
+   "helyszin": "Taktaharkány, sportpálya"
+  },
+  {
+   "fordulo": 21,
+   "datum": "2027-05-02",
+   "ido": "17:00",
+   "hazai": "Erdőhorváti SC",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Erdőhorváti Sportpálya"
+  },
+  {
+   "fordulo": 22,
+   "datum": "2027-05-09",
+   "ido": "17:00",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Gönc VSE",
+   "helyszin": "Taktaharkány, sportpálya"
+  },
+  {
+   "fordulo": 23,
+   "datum": "2027-05-16",
+   "ido": "17:00",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Mádi FC",
+   "helyszin": "Taktaharkány, sportpálya"
+  },
+  {
+   "fordulo": 24,
+   "datum": "2027-05-22",
+   "ido": "17:00",
+   "hazai": "RSE II. Encs",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Encs Városi Sportközpont"
+  },
+  {
+   "fordulo": 25,
+   "datum": "2027-05-30",
+   "ido": "17:00",
+   "hazai": "Taktaharkányi SE",
+   "vendeg": "Tiszaladány KSIE",
+   "helyszin": "Taktaharkány, sportpálya"
+  },
+  {
+   "fordulo": 26,
+   "datum": "2027-06-05",
+   "ido": "17:00",
+   "hazai": "Pácin SE",
+   "vendeg": "Taktaharkányi SE",
+   "helyszin": "Pácin Sportpálya"
+  }
+ ]
+}

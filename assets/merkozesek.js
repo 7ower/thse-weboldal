@@ -1,0 +1,239 @@
+/* Mérkőzések – a data/merkozesek.json alapján (Mérkőzések oldal + főoldali blokkok) */
+(function () {
+  'use strict';
+  var T = 'Taktaharkányi SE';
+  var HONAP = ['jan.', 'febr.', 'márc.', 'ápr.', 'máj.', 'jún.', 'júl.', 'aug.', 'szept.', 'okt.', 'nov.', 'dec.'];
+  var NAP = ['vasárnap', 'hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat'];
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function parts(d) { var m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? [+m[1], +m[2], +m[3]] : null; }
+  function dateObj(d) { var p = parts(d); return p ? new Date(p[0], p[1] - 1, p[2]) : null; }
+  function fmtShort(d) { var p = parts(d); return p ? p[0] + '. ' + HONAP[p[1] - 1] + ' ' + p[2] + '.' : ''; }
+  function fmtLong(d) { var o = dateObj(d); return o ? fmtShort(d) + ', ' + NAP[o.getDay()] : ''; }
+  function score(m) {
+    var s = String(m.eredmeny || '').match(/^\s*(\d+)\s*[-–:]\s*(\d+)/);
+    return s ? [+s[1], +s[2]] : null;
+  }
+  function home(m) { return m.hazai === T; }
+  function result(m) {
+    var s = score(m); if (!s) return null;
+    var our = home(m) ? s[0] : s[1], their = home(m) ? s[1] : s[0];
+    return { our: our, their: their, r: our > their ? 'gy' : our < their ? 'v' : 'd' };
+  }
+  var RLABEL = { gy: 'Győzelem', d: 'Döntetlen', v: 'Vereség' };
+  var RSHORT = { gy: 'GY', d: 'D', v: 'V' };
+  function team(name) { return '<b class="' + (name === T ? 'us' : '') + '">' + esc(name) + '</b>'; }
+
+  /* ---------- Részletek egy mérkőzéshez ---------- */
+  function events(m) {
+    var ev = [];
+    (m.golok || []).forEach(function (g) { ev.push({ perc: g.perc, t: 'gol', j: g.jatekos, c: g.csapat, ongol: g.ongol }); });
+    (m.lapok || []).forEach(function (l) { ev.push({ perc: l.perc, t: l.lap, j: l.jatekos, c: l.csapat }); });
+    ev.sort(function (a, b) { return a.perc - b.perc || (a.t === 'gol' ? -1 : 1); });
+    var h = 0, a = 0, thseHome = home(m);
+    return ev.map(function (e) {
+      var side = (e.c === 'thse') === thseHome ? 'home' : 'away';
+      var extra = '';
+      if (e.t === 'gol') {
+        if (side === 'home') h++; else a++;
+        extra = '<span class="ev-score">' + h + '–' + a + '</span>';
+      }
+      var icon = e.t === 'gol' ? '<span class="ev-ico gol" aria-label="Gól">⚽</span>'
+        : '<span class="ev-ico ' + e.t + '" aria-label="' + (e.t === 'piros' ? 'Piros lap' : 'Sárga lap') + '"></span>';
+      var body = '<span class="ev-side">' + icon + '<span class="ev-name">' + esc(e.j) + (e.ongol ? ' (öngól)' : '') + '</span>' + extra + '</span>';
+      return '<li class="ev ' + side + (e.c === 'thse' ? ' ours' : '') + '">' + (side === 'home' ? body : '<span></span>') +
+        '<span class="ev-min">' + e.perc + '\'</span>' + (side === 'away' ? body : '<span></span>') + '</li>';
+    }).join('');
+  }
+
+  function details(m) {
+    var res = result(m);
+    var info = [];
+    info.push(['Időpont', fmtLong(m.datum) + (m.ido ? ', ' + esc(m.ido) : '')]);
+    if (m.helyszin) info.push(['Helyszín', esc(m.helyszin)]);
+    if (m.felido) info.push(['Félidő', esc(m.felido.replace('-', '–'))]);
+    if (m.jatekvezeto) info.push(['Játékvezető', esc(m.jatekvezeto) + (m.asszisztensek && m.asszisztensek.length ? '<br><span class="small">Asszisztensek: ' + m.asszisztensek.map(esc).join(', ') + '</span>' : '')]);
+    var html = '<div class="md-body">';
+    html += '<dl class="md-info">' + info.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
+    if (m.megjegyzes) html += '<p class="md-note">' + esc(m.megjegyzes) + '</p>';
+    var ev = events(m);
+    if (ev) {
+      html += '<div class="md-block"><h4>Gólok és lapok</h4><div class="ev-head"><span>' + esc(m.hazai) + '</span><span>' + esc(m.vendeg) + '</span></div><ol class="evlist">' + ev + '</ol></div>';
+    } else if (res && res.our + res.their === 0) {
+      html += '<p class="small">Gól nélküli mérkőzés.</p>';
+    }
+    if (m.kezdo && m.kezdo.length) {
+      html += '<div class="md-cols"><div class="md-block"><h4>THSE kezdőcsapat</h4><ol class="lineup">' + m.kezdo.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' +
+        (m.edzo ? '<p class="small">Vezetőedző: ' + esc(m.edzo) + '</p>' : '') + '</div>';
+      if (m.cserek && m.cserek.length) {
+        html += '<div class="md-block"><h4>Cserék</h4><ul class="subs">' + m.cserek.map(function (c) {
+          return '<li><span class="ev-min">' + c.perc + '\'</span><span><span class="in">▲ ' + esc(c.be) + '</span><span class="out">▼ ' + esc(c.ki) + '</span></span></li>';
+        }).join('') + '</ul></div>';
+      }
+      html += '</div>';
+    }
+    if (!res) html += '<p class="small">A mérkőzés még nem került lejátszásra. Az időpont változhat.</p>';
+    html += '<div class="md-actions"><a class="cardlink" href="#fordulo-' + m.fordulo + '" data-copy>Link ehhez a mérkőzéshez</a><span class="small" data-copied aria-live="polite"></span></div>';
+    return html + '</div>';
+  }
+
+  function row(m) {
+    var res = result(m);
+    var s = score(m);
+    var mid = s ? '<span class="score">' + s[0] + '–' + s[1] + '</span>' : '<span class="score upcoming">' + esc(m.ido || '–') + '</span>';
+    var badge = res ? '<span class="rbadge ' + res.r + '" title="' + RLABEL[res.r] + '">' + RSHORT[res.r] + '</span>' : '<span class="rbadge next" title="Hátralévő">–</span>';
+    return '<details class="mrow' + (res ? ' played r-' + res.r : ' upcoming') + '" id="fordulo-' + m.fordulo + '" data-item="' + (home(m) ? 'home' : 'away') + '" data-state="' + (res ? 'played' : 'upcoming') + '">' +
+      '<summary><span class="mr-round"><b>' + m.fordulo + '.</b><span>forduló</span></span>' +
+      '<span class="mr-date">' + fmtShort(m.datum) + '<span class="small">' + (home(m) ? 'Hazai' : 'Idegenben') + '</span></span>' +
+      '<span class="match">' + team(m.hazai) + mid + team(m.vendeg) + '</span>' + badge +
+      '<span class="mr-toggle" aria-hidden="true"></span></summary>' + details(m) + '</details>';
+  }
+
+  /* ---------- Összesítők ---------- */
+  function summary(ms) {
+    var st = { m: 0, gy: 0, d: 0, v: 0, lg: 0, kg: 0 }, scorers = {};
+    ms.forEach(function (m) {
+      var r = result(m); if (!r) return;
+      st.m++; st[r.r]++; st.lg += r.our; st.kg += r.their;
+      (m.golok || []).forEach(function (g) { if (g.csapat === 'thse' && !g.ongol) scorers[g.jatekos] = (scorers[g.jatekos] || 0) + 1; });
+    });
+    st.scorers = Object.keys(scorers).map(function (k) { return [k, scorers[k]]; }).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], 'hu'); });
+    return st;
+  }
+  function nextMatch(ms) {
+    return ms.filter(function (m) { return !score(m); }).sort(function (a, b) { return a.datum.localeCompare(b.datum); })[0];
+  }
+  function form(ms) {
+    return ms.filter(score).sort(function (a, b) { return b.datum.localeCompare(a.datum); }).slice(0, 5).reverse()
+      .map(function (m) { var r = result(m); return '<a class="rbadge ' + r.r + '" href="merkozesek.html#fordulo-' + m.fordulo + '" title="' + esc(m.hazai + ' – ' + m.vendeg + ' ' + m.eredmeny) + '">' + RSHORT[r.r] + '</a>'; }).join('');
+  }
+
+  function renderOverview(box, d, ms) {
+    var st = summary(ms), nx = nextMatch(ms);
+    box.innerHTML =
+      '<div class="ov-grid">' +
+      '<div class="ov-card ov-next">' + (nx ? '<div class="eyebrow">Következő mérkőzés</div><div class="match">' + team(nx.hazai) + '<span class="score upcoming">' + esc(nx.ido || '–') + '</span>' + team(nx.vendeg) + '</div>' +
+        '<p class="small">' + fmtLong(nx.datum) + ' · ' + nx.fordulo + '. forduló' + (nx.helyszin ? ' · ' + esc(nx.helyszin) : '') + '</p><a class="cardlink" href="#fordulo-' + nx.fordulo + '">Részletek →</a>'
+        : '<div class="eyebrow">Idény vége</div><p>Az idény összes mérkőzése lejátszva.</p>') + '</div>' +
+      '<div class="ov-card"><div class="eyebrow">Mérleg</div><div class="ov-stats">' +
+        '<div><b>' + st.m + '</b><span>meccs</span></div><div><b>' + st.gy + '</b><span>győzelem</span></div><div><b>' + st.d + '</b><span>döntetlen</span></div><div><b>' + st.v + '</b><span>vereség</span></div>' +
+        '<div><b>' + st.lg + '–' + st.kg + '</b><span>gólarány</span></div></div>' +
+        '<div class="ov-form"><span class="small">Forma:</span> ' + form(ms) + '</div></div>' +
+      '<div class="ov-card"><div class="eyebrow">Góllövőlista</div>' + (st.scorers.length ? '<ol class="scorers">' + st.scorers.slice(0, 6).map(function (s) { return '<li><span>' + esc(s[0]) + '</span><b>' + s[1] + '</b></li>'; }).join('') + '</ol>' : '<p class="small">Még nincs adat.</p>') + '</div>' +
+      '</div>';
+  }
+
+  function renderTable(box, d) {
+    var t = d.tabella; if (!t || !t.sorok) return;
+    box.innerHTML = '<div class="tablewrap" tabindex="0" role="region" aria-label="Bajnoki tabella, vízszintesen görgethető"><table><caption>' + esc(d.ideny + ' · ' + d.bajnoksag + ' · ' + (t.cim || '')) + '</caption>' +
+      '<thead><tr><th scope="col">H.</th><th scope="col">Csapat</th><th scope="col">M</th><th scope="col">Gy</th><th scope="col">D</th><th scope="col">V</th><th scope="col">Gól</th><th scope="col">GK</th><th scope="col">P</th></tr></thead><tbody>' +
+      t.sorok.map(function (r, i) {
+        var g = String(r.golok || '0-0').split(/[-–]/), gk = (+g[0]) - (+g[1]);
+        return '<tr class="' + (r.csapat === T ? 'ours' : '') + '"><td>' + (i + 1) + '</td><td>' + esc(r.csapat) + '</td><td>' + r.m + '</td><td>' + r.gy + '</td><td>' + r.d + '</td><td>' + r.v + '</td><td>' + esc(String(r.golok).replace('-', '–')) + '</td><td>' + (gk > 0 ? '+' : '') + gk + '</td><td><b>' + r.p + '</b></td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      (t.megjegyzes ? '<div class="notice">' + esc(t.megjegyzes) + '</div>' : '');
+  }
+
+  function renderList(box, ms) {
+    var sorted = ms.slice().sort(function (a, b) { return a.fordulo - b.fordulo; });
+    var groups = [['Őszi szezon', []], ['Tavaszi szezon', []]];
+    sorted.forEach(function (m) { var p = parts(m.datum); groups[p && p[1] <= 7 ? 1 : 0][1].push(m); });
+    box.innerHTML = groups.filter(function (g) { return g[1].length; }).map(function (g) {
+      return '<div class="mgroup" data-group><h3 class="mgroup-title">' + g[0] + ' <span class="small">' + g[1].length + ' mérkőzés</span></h3>' + g[1].map(row).join('') + '</div>';
+    }).join('');
+  }
+
+  /* ---------- Szűrés, mély linkek ---------- */
+  function setupFilters(root) {
+    var tabs = root.querySelectorAll('[data-state-tab]'), place = root.querySelector('[data-place]'), q = root.querySelector('[data-q]'), count = root.querySelector('[data-mcount]');
+    var state = 'all';
+    var norm = function (s) { return s.toLocaleLowerCase('hu').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    function apply() {
+      var n = 0;
+      root.querySelectorAll('.mrow').forEach(function (el) {
+        var ok = (state === 'all' || el.dataset.state === state) && (!place || place.value === 'all' || el.dataset.item === place.value) &&
+          (!q || norm(el.querySelector('summary').textContent).indexOf(norm(q.value.trim())) !== -1);
+        el.hidden = !ok; if (ok) n++;
+      });
+      root.querySelectorAll('[data-group]').forEach(function (g) { g.hidden = !g.querySelector('.mrow:not([hidden])'); });
+      if (count) count.textContent = n + ' mérkőzés' + (n === 0 ? ' – próbálj más szűrést.' : '');
+    }
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        state = b.getAttribute('data-state-tab');
+        tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        apply();
+      });
+    });
+    if (place) place.addEventListener('change', apply);
+    if (q) q.addEventListener('input', apply);
+    root.querySelector('[data-expand]') && root.querySelector('[data-expand]').addEventListener('click', function (e) {
+      var open = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+      e.currentTarget.setAttribute('aria-pressed', String(open));
+      e.currentTarget.textContent = open ? 'Összes becsukása' : 'Összes kinyitása';
+      root.querySelectorAll('.mrow:not([hidden])').forEach(function (d) { d.open = open; });
+    });
+    apply();
+  }
+  function openHash() {
+    var m = location.hash.match(/^#fordulo-(\d+)$/); if (!m) return;
+    var el = document.getElementById('fordulo-' + m[1]); if (!el) return;
+    el.hidden = false; if (el.parentNode) el.parentNode.hidden = false;
+    el.open = true; el.scrollIntoView({ block: 'start' });
+    el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1600);
+  }
+  function setupCopy(root) {
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-copy]'); if (!a) return;
+      e.preventDefault();
+      var url = location.href.split('#')[0] + a.getAttribute('href');
+      history.replaceState(null, '', a.getAttribute('href'));
+      var out = a.parentNode.querySelector('[data-copied]');
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { out.textContent = 'Link másolva.'; }, function () { out.textContent = url; });
+    });
+  }
+
+  /* ---------- Főoldal ---------- */
+  function renderRecent(box, ms) {
+    var n = parseInt(box.getAttribute('data-recent'), 10) || 3;
+    var list = ms.filter(score).sort(function (a, b) { return b.datum.localeCompare(a.datum); }).slice(0, n);
+    box.innerHTML = list.map(function (m) {
+      var s = score(m), r = result(m);
+      return '<article class="card"><div class="matchmeta small"><span>' + fmtShort(m.datum) + ' · ' + m.fordulo + '. forduló</span><span>' + (home(m) ? 'Hazai' : 'Idegenbeli') + '</span></div>' +
+        '<div class="match">' + team(m.hazai) + '<span class="score">' + s[0] + '–' + s[1] + '</span>' + team(m.vendeg) + '</div>' +
+        '<div class="matchmeta"><span class="rbadge ' + r.r + '">' + RSHORT[r.r] + '</span><a href="merkozesek.html#fordulo-' + m.fordulo + '" class="cardlink">Részletek →</a></div></article>';
+    }).join('');
+  }
+  function renderStatbar(box, d, ms) {
+    var rows = (d.tabella && d.tabella.sorok) || [], i = -1;
+    rows.forEach(function (r, k) { if (r.csapat === T) i = k; });
+    var st = summary(ms), r = rows[i];
+    box.innerHTML = '<div class="stat"><b>' + (i + 1) + '.</b><span>helyezés</span></div><div class="stat"><b>' + (r ? r.p : '–') + '</b><span>pont</span></div>' +
+      '<div class="stat"><b>' + st.gy + '</b><span>győzelem</span></div><div class="stat"><b>' + st.lg + '</b><span>szerzett gól</span></div>';
+  }
+
+  function run() {
+    var list = document.querySelector('[data-matches]'), recent = document.querySelector('[data-recent]'), stat = document.querySelector('[data-statbar]');
+    if (!list && !recent && !stat) return;
+    fetch('data/merkozesek.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+      var ms = d.merkozesek || [];
+      if (list) {
+        var ov = document.querySelector('[data-overview]'), tb = document.querySelector('[data-table]');
+        if (ov) renderOverview(ov, d, ms);
+        if (tb) renderTable(tb, d);
+        renderList(list, ms);
+        var root = document.querySelector('[data-match-root]') || document;
+        setupFilters(root); setupCopy(root); openHash();
+        window.addEventListener('hashchange', openHash);
+        document.querySelectorAll('[data-updated]').forEach(function (el) { el.textContent = fmtShort(d.frissitve); });
+      }
+      if (recent) renderRecent(recent, ms);
+      if (stat) renderStatbar(stat, d, ms);
+    }).catch(function () {
+      if (list) list.innerHTML = '<p>A mérkőzések betöltése most nem sikerült. Kérjük, frissítsd az oldalt.</p>';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

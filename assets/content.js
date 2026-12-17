@@ -73,7 +73,9 @@
   /* ---- Hírek ---- */
   function card(p) {
     var ext = isExternal(p.link);
-    var lt = p.link_text || (ext ? 'Eredeti forrás ↗' : 'Részletek →');
+    var lt = p.link_text || (ext ? 'Megnyitás ↗' : 'Részletek →');
+    // forrásmegjelölő linkek elrejtése (pl. „Eredeti forrás ↗”)
+    if (/forrás/i.test(lt)) p = Object.assign({}, p, { link: '' });
     return '<article class="card" data-item="' + esc(p.category || 'Egyéb') + '">' +
       (p.image ? '<img class="cardimg" src="' + esc(p.image) + '" alt="" loading="lazy">' : '') +
       (p.category ? '<span class="tag">' + esc(p.category) + '</span>' : '') +
