@@ -139,17 +139,8 @@
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-cond-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ---- Főoldal (2026/12 újratervezés) ---- */
 .home{--night:#1b0f12;--night2:#2a1519;--cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;background:#f6f3ee}
-.home .sitehead{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14}
-.home .navwrap{min-height:72px}
-.home .brand{color:#fff;font-family:var(--cond);font-weight:800;font-size:1.25rem;letter-spacing:.02em}.home .brand span span{color:#c9b8bb;font-family:var(--font);font-size:.68rem;letter-spacing:.14em;margin-top:3px}.home .brand img{width:44px;height:44px;border-radius:0}
-.home .nav a{color:#e9dfe0;font-weight:600;font-size:.9rem;border-radius:0;position:relative}
-.home .nav a:hover{background:none;color:#fff}
-.home .nav a[aria-current=page]{background:none;color:#fff}.home .nav a[aria-current=page]:after{content:"";position:absolute;left:.65rem;right:.65rem;bottom:.45rem;height:2px;background:var(--gold)}
-.home .nav a.navbal{background:var(--gold);color:#2c2020;border-radius:4px}
-.home .menu{background:transparent!important;color:#fff;border-color:#ffffff33!important}
 /* hős – a címer motívumaira építve: piros pajzsmező, arany keret-kontúrok, labdaminta */
 .home{--crest-red:#c4121d;--crest-deep:#7a0c15;--gold-hi:#fff2a6;--gold-mid:#f6c623;--gold-lo:#b97b06}
-.home .sitehead{background:color-mix(in srgb,#2e050a 90%,transparent);border-bottom:1px solid #f6c62326}
 .hx{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:clamp(2.5rem,6vw,5rem) 0 0;
 background:radial-gradient(60% 75% at 74% 42%,#d11a24 0,#a3101a 30%,transparent 72%),linear-gradient(180deg,#6d0a13 0,#4a070d 55%,#22060a 100%)}
 .hx:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-lo) 15%,var(--gold-hi) 50%,var(--gold-lo) 85%,transparent);z-index:1}
@@ -246,8 +237,8 @@ background:radial-gradient(60% 75% at 74% 42%,#d11a24 0,#a3101a 30%,transparent 
 .hc .hbtn{margin-top:auto}
 .hc-youth p{margin-bottom:1.2rem}
 .home .sitefoot{background:var(--night)}
-@media(max-width:1020px){.hs-results{grid-template-columns:1fr}.hs-club{grid-template-columns:1fr 1fr}.hc-club{grid-column:1/-1}.home .nav{justify-content:flex-start}}
-@media(max-width:680px){.home .navwrap{min-height:64px}.home .nav{background:var(--night);margin:0 calc(-1*var(--space));padding:.5rem var(--space) 1rem;width:calc(100% + 2*var(--space))}.home .nav a[aria-current=page]:after{left:.65rem;right:auto;width:1.5rem}
+@media(max-width:1020px){.hs-results{grid-template-columns:1fr}.hs-club{grid-template-columns:1fr 1fr}.hc-club{grid-column:1/-1}}
+@media(max-width:680px){
 .hx-actions .hbtn{flex:1;justify-content:center}.hx-stats .stat b{font-size:2.1rem}.hx-stats .stat span{font-size:.72rem}.hx-form{justify-content:space-between}
 .rs-row{grid-template-columns:2.6rem minmax(0,1fr) auto 1.9rem;column-gap:.8rem;padding:.8rem .2rem}.rs-teams{font-size:.93rem}
 .hs-news{grid-template-columns:1fr}.hs-news .card:first-child{grid-row:auto;border-bottom:1px solid #e3dbd2;padding-bottom:1.4rem}.hs-news .card:nth-child(2){padding-top:1.2rem}
@@ -274,3 +265,35 @@ background:radial-gradient(60% 75% at 74% 42%,#d11a24 0,#a3101a 30%,transparent 
 @media(max-width:860px) and (prefers-reduced-motion:no-preference){@keyframes crestbg{from{opacity:0}to{opacity:.2}}}
 .hs-head h2{overflow-wrap:normal}.hx-lead{text-shadow:0 1px 12px #3a050a}
 @media(max-width:680px){.hs-head h2{font-size:clamp(1.8rem,9vw,2.4rem)}.hs-head{flex-wrap:wrap}}
+
+/* ---- Fejléc (minden oldalon) ---- */
+:root{--cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--g-hi:#fff2a6;--g-mid:#f6c623;--g-lo:#b97b06}
+.topline{display:none}
+.sitehead{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,#33060c,#250409);border:0;box-shadow:0 10px 30px #1a02054d}
+.sitehead:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--g-lo) 12%,var(--g-hi) 50%,var(--g-lo) 88%,transparent);opacity:.85}
+.sitehead .navwrap{min-height:78px;gap:2rem;transition:min-height .25s}
+.sitehead .brand{position:relative;align-self:stretch;display:flex;align-items:center;gap:.85rem;color:#fff;text-decoration:none}
+.sitehead .brand img{width:78px;height:78px;border-radius:0;object-fit:contain;margin:14px 0 -36px;align-self:flex-start;filter:drop-shadow(0 6px 10px #1a0205b3);transition:width .25s,height .25s,margin .25s}
+.sitehead .brand:hover img{transform:rotate(-4deg)}.sitehead .brand img{transition:width .25s,height .25s,margin .25s,transform .3s}
+.brand-name{display:flex;flex-direction:column;font-family:var(--cond);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.02em;font-size:1.5rem}
+.brand-name small{font-size:.72rem;font-weight:600;letter-spacing:.32em;color:var(--g-mid);margin-top:.28rem;font-family:var(--cond)}
+.sitehead .nav{gap:.15rem}
+.sitehead .nav a{position:relative;font-family:var(--cond);font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:1.02rem;color:#ecdcde;background:none;border-radius:0;padding:.7rem .75rem;min-height:44px}
+.sitehead .nav a:after{content:"";position:absolute;left:.75rem;right:.75rem;bottom:.35rem;height:2px;background:var(--g-mid);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.sitehead .nav a:hover{background:none;color:#fff}.sitehead .nav a:hover:after{transform:scaleX(1)}
+.sitehead .nav a[aria-current=page]{background:none;color:var(--g-mid)}.sitehead .nav a[aria-current=page]:after{transform:scaleX(1)}
+.sitehead .nav a.navbal{margin-left:.6rem;color:#3a0a0f;background:linear-gradient(180deg,#ffe57a,var(--g-mid));border-radius:3px;padding:.55rem 1rem .55rem 1.7rem;min-height:40px;font-weight:800;box-shadow:0 4px 14px #f6c6232e}
+.sitehead .nav a.navbal:before{content:"";position:absolute;left:.75rem;top:50%;width:.45rem;height:.45rem;margin-top:-.225rem;border-radius:50%;background:#a3101a;box-shadow:0 0 0 0 #a3101a99;animation:navpulse 1.8s infinite}
+.sitehead .nav a.navbal:after{display:none}.sitehead .nav a.navbal:hover{background:linear-gradient(180deg,#fff0a8,#ffd43b);color:#3a0a0f}
+.sitehead .nav a.navbal[aria-current=page]{color:#3a0a0f}
+@keyframes navpulse{70%{box-shadow:0 0 0 7px #a3101a00}100%{box-shadow:0 0 0 0 #a3101a00}}
+.sitehead.scrolled .navwrap{min-height:62px}.sitehead.scrolled .brand img{width:48px;height:48px;margin:7px 0 -8px}
+.sitehead .menu{background:transparent;color:#fff;border:1px solid #ffffff38;border-radius:4px;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.1em;gap:.55rem}
+.sitehead .menu:before{content:"";width:16px;height:10px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+@media(max-width:1240px){.sitehead .nav a{padding:.7rem .55rem;letter-spacing:.05em}.sitehead .nav a:after{left:.55rem;right:.55rem}}
+.brand-name{white-space:nowrap}
+@media(max-width:1100px){.sitehead .navwrap{min-height:64px;flex-wrap:wrap;gap:0;padding:0}.js .sitehead .nav[data-open=false]{display:none}.sitehead .brand img,.sitehead.scrolled .brand img{width:44px;height:44px;margin:0}.sitehead .brand{align-self:center}.brand-name{font-size:1.3rem}
+.js .sitehead .menu{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.5rem .85rem;display:inline-flex;margin-left:auto;background:transparent;border-color:#ffffff38}
+.sitehead .nav{width:calc(100% + 2*var(--space));margin:0 calc(-1*var(--space));padding:.4rem var(--space) 1.1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;border-top:1px solid #ffffff14}
+.sitehead .nav a{padding:.75rem .2rem;font-size:1.05rem}.sitehead .nav a:after{left:.2rem;right:auto;width:1.4rem;bottom:.45rem}
+.sitehead .nav a.navbal{grid-column:1/-1;justify-content:center;margin:.6rem 0 0;padding-left:1.7rem}}
