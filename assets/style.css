@@ -295,3 +295,22 @@ background:radial-gradient(60% 75% at 74% 42%,#d11a24 0,#a3101a 30%,transparent 
 .sitehead .nav{width:calc(100% + 2*var(--space));margin:0 calc(-1*var(--space));padding:.4rem var(--space) 1.1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;border-top:1px solid #ffffff14}
 .sitehead .nav a{padding:.75rem .2rem;font-size:1.05rem}.sitehead .nav a:after{left:.2rem;right:auto;width:1.4rem;bottom:.45rem}
 .sitehead .nav a.navbal{grid-column:1/-1;justify-content:center;margin:.6rem 0 0;padding-left:1.7rem}}
+/* nyitórész: mindig pontosan kitölti a képernyőt a fejléc alatt */
+.home{--hh:78px}
+.hx{display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));padding-top:clamp(1rem,4vh,3rem)}
+.hx>.hx-in{flex:1 1 auto;min-height:0;padding:0;align-content:center}
+.hx h1{font-size:clamp(2.4rem,min(7vw,10.5vh),6.6rem);margin-bottom:clamp(.7rem,2.6vh,1.5rem)}
+.hx-lead{margin-bottom:clamp(1rem,3.2vh,2rem)}
+.hx-board{margin-top:clamp(1rem,3.5vh,3rem)}
+.hx-board>*{padding-top:clamp(.75rem,2.2vh,1.3rem);padding-bottom:clamp(.75rem,2.2vh,1.4rem)}
+.hx-next-teams{font-size:clamp(1.25rem,min(2.3vw,3.8vh),1.9rem)}
+.hx-stats .stat b{font-size:clamp(1.7rem,min(4vw,5.6vh),3rem)}
+.hx-season{gap:clamp(.5rem,1.6vh,.9rem)}.hx-form{padding-top:clamp(.4rem,1.2vh,.8rem)}
+@media(max-height:820px){.hx-next-meta{display:none}}
+@media(max-width:1100px){.home{--hh:64px}}
+@media(max-width:860px){.hx>.hx-in{padding:0}.hx-next{flex-direction:column}.hx-next-link{min-height:36px}.hx-next-top{margin-bottom:.2rem}}
+@media(max-width:680px){.hx{padding-top:clamp(1rem,4vh,2rem)}.hx h1{font-size:clamp(2.2rem,min(12.4vw,7vh),4.2rem)}.hx-lead{font-size:.98rem;line-height:1.5}.hx-actions .hbtn{min-height:46px;padding:.6rem 1rem}.hx-next-meta{display:none}.hx-board>*{padding-left:var(--space);padding-right:var(--space)}}
+.hx-bg .hx-crest{width:min(58vw,760px,calc((100svh - var(--hh)) * 1.02))}
+@media(max-width:860px){.hx-bg .hx-crest{width:min(115vw,560px)}}
+@media(max-width:680px){.hx-next-link,.hx-form,.hx-season>.hx-label{display:none}.hx-next-when{font-size:.92rem}.hx-actions{flex-wrap:nowrap;gap:.5rem}.hx-actions .hbtn{font-size:.92rem;white-space:nowrap;padding:.6rem .8rem;gap:.4rem}.hx-next-teams{margin:.1rem 0 .15rem}}
+@media(max-height:640px) and (min-width:681px){.hx{padding-top:.8rem}.hx-board{margin-top:.8rem}}
