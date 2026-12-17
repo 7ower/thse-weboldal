@@ -1,5 +1,5 @@
 {
- "_leiras": "A Mérkőzések oldal és a főoldal ebből a fájlból dolgozik. Eredmény formátuma: \"hazai-vendég\" (pl. \"2-1\"); lejátszatlan meccsnél hagyd el az eredmeny mezőt.",
+ "_leiras": "A Mérkőzések oldal és a főoldal ebből a fájlból dolgozik. Eredmény formátuma: \"hazai-vendég\" (pl. \"2-1\"); lejátszatlan meccsnél hagyd el az eredmeny mezőt. Meccsértékelés: \"ertekeles\": {datum, szerzo, szoveg, kep} (kep: assets/ertekelesek/fordulo-NN.jpg).",
  "ideny": "2026/27",
  "bajnoksag": "BAZ vármegyei II. osztály, Kelet",
  "csapat": "Taktaharkányi SE",
@@ -226,7 +226,13 @@
      "be": "Tóth Marcell Zsolt",
      "ki": "Szűcs Péter"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-08-24",
+    "szerzo": "Fazekas Péter, edző",
+    "szoveg": "Egy nagyon nehéz és küzdelmes mérkőzésen vagyunk túl egy jó Pálháza ellen. Tudtuk előre, hogy nem lesz könnyű dolgunk, és valóban meg kellett dolgoznunk ezért a három pontért.\n\nA csapat ma megmutatta, hogy ha kell, akkor tudunk küzdeni és harcolni, ha pedig van lehetőség futballozni, akkor játszani is tudunk. Nem mindig volt szép, de ma nem szépségversenyt kellett nyernünk, hanem meccset.\n\nA legfontosabb, hogy megszereztük a három pontot idegenben és győzelemmel kezdtük a bajnokságot. Gratulálok a srácoknak, mindenki beletette, amit kellett! Innen kell tovább építkezni. Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-01.jpg"
+   }
   },
   {
    "fordulo": 2,
@@ -332,7 +338,13 @@
      "be": "Bokor József",
      "ki": "Szabó István Krisztián"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-09-02",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Magunknak tettük sajnos nehézzé az „El Classicót”, ha az elején berúgjuk a ziccereinket és a büntetőt, akkor biztos nem így alakul, de így se rossz! Gratulálok a csapatnak, sok sikert a vendégeinknek! Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-02.jpg"
+   }
   },
   {
    "fordulo": 3,
@@ -431,7 +443,13 @@
      "be": "Kádas Szabolcs János",
      "ki": "Rontó Krisztián"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-09-08",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Ugyanaz a forgatókönyv, mint egy évvel ezelőtt, vezet a hazai csapat, aztán egyenlítünk, büntetőhöz jutunk, majd sajnos megint kimarad és az utána való helyzetek is! Így sajnos nagyon nyögvenyelősre sikerült, de ezért is 3 pontot adnak, aminek minden hétvégén örülnénk! Megyünk tovább, hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-03.jpg"
+   }
   },
   {
    "fordulo": 4,
@@ -553,7 +571,13 @@
      "be": "Tóth László",
      "ki": "Nyírcsák Máté"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-09-15",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Jó kis csapat otthonában értékes 3 pontot szereztünk! Az eleje nehézkesen indult, a hazai csapat szép játékkal rukkolt elő, és ezután kezdtünk el focizni mi is. Főleg Isu kapta össze magát az átmulatott éjszaka után és megkezdte a gólgyártást. A fiúk vérszemet kaptak és elkezdték utánozni, így 8-ig meg sem álltunk! Ismét – vagy már megint – kimaradt egy büntető, azonban ez is belefért most! Győzelmünkkel kívánunk Polgármester Úrnak sok boldog születésnapot! Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-04.jpg"
+   }
   },
   {
    "fordulo": 5,
@@ -644,7 +668,13 @@
      "be": "Kádár Levente",
      "ki": "Szabó István Krisztián"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-09-21",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Itt aztán volt ma minden, pokol-menny, vezetés, döntetlen, meg nem adott gól, les gól, 11-es, nem 11-es, megint egy kihagyott büntető sajnos! Száz szónak is egy a vége, be kell rúgni a helyzeteket, lezárni időben a mérkőzést és akkor nincs ez! Nálunk a kapusok büntetést kapnak, ha puha a mérkőzés labda, a hazai csapatnál egy kapusnak ezt biztosan tudnia kell!\n\nRemélem, ott sem marad el a bünti! Gratulálok a csapatnak, ezért is 3 pontot adnak! További sok sikert a hazaiaknak! Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-05.jpg"
+   }
   },
   {
    "fordulo": 6,
@@ -654,7 +684,8 @@
    "vendeg": "Karcsa LSE",
    "helyszin": "Taktaharkány, sportpálya",
    "eredmeny": "3-0",
-   "megjegyzes": "A mérkőzésről nem készült részletes jegyzőkönyv (gólszerzők, összeállítás nélkül)."
+   "megjegyzes": "Az ellenfél létszámproblémára hivatkozva lemondta a mérkőzést, így a végeredmény 3–0 a THSE javára.",
+   "kep": "assets/ertekelesek/fordulo-06.jpg"
   },
   {
    "fordulo": 7,
@@ -773,7 +804,13 @@
      "be": "Tóth László",
      "ki": "Szűcs Péter"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-10-06",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Rangadóra érkeztünk Tokajba, tudtuk, hogy nem vár ránk könnyű mérkőzés! Az öltözői hangulat elég jól felspanolta a csapatot, de ezután jött a fekete leves, bemelegítésnél Mátyus Dávidunk sajnos megsérült (jobbulást kívánunk neki)! A 12. percben elkerülhető gólt kaptunk, a 14. percben ugyanez történt, máris 2:0 oda, de sikerült az első félidőben egalizálni 2:2!\n\nCsőstül jön a baj, szokták mondani, a szünetben Brendon autójába beletolattak, lehet, ez volt a nagy löket számunkra, mert átvettük az irányítást, rengeteg párharcot nyertünk. Az igaz, hogy a pálya mérete miatt nem tudtunk egy spanyol focit játszani, de gólra törően mentünk előre, begyakorolt, tudatos pontrúgásaink jól sültek el, így jöttek a gólok, ennek köszönhetően ezen a hétvégén is 3 ponttal gazdagodtunk!\n\nA helyzetek kihasználásával még elégedetlenek vagyunk, de most így volt egyszerű és nagyszerű! Készülünk a következő mérkőzésünkre! Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-07.jpg"
+   }
   },
   {
    "fordulo": 8,
@@ -901,7 +938,13 @@
      "be": "Bokor Ákos József",
      "ki": "Szűcs Péter"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-10-13",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Nehéz ilyenkor mit mondani, talán azért is, mert nem vagyunk hozzászokva! 12 veretlen mérkőzés (közel fél szezon), és megint az Erdőhorváti ellen nem sikerült a 3 pont megszerzése! Mondjuk elsőre bárki aláírná ezt a forgatókönyvet, de mi mindig jobbak akarunk lenni! Így ennek tükrében megyünk tovább, mert az élet nem áll meg!\n\nGratulálunk az ellenfelünknek, a játék minden elemében jobbak voltak sajnos! Minden csapat életében van olyan meccs, amin, ha másnap reggelig játszunk, akkor sem rúgunk gólt, ez most az volt! Készülünk a következő mérkőzésre, messze még a vége! Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-08.jpg"
+   }
   },
   {
    "fordulo": 9,
@@ -915,7 +958,13 @@
    "asszisztensek": [
     "Lajkó Norbert",
     "Barnóczki Nóra"
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-10-20",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Nagyon jól kezdtük a mérkőzést, sőt mondhatom, hogy 30 percig extrák voltunk! Ott sajnos megtörtünk egy sérülés miatt, át kellett szervezni a csapatot! Kicsit alábbhagyott a lendület, de így is mi domináltunk, a mi akaratunk érvényesült!\n\nNagyon sok helyzetet dolgoztunk ki, ami sajnos ki is maradt, de még így is sikerült gólokat is szereznünk. A hazaiak egy-két kontrával néha ránk ijesztettek, de a védekezésünk jól muzsikált! Ezen a találkozón is kiharcoltunk egy büntetőt, de mondanom sem kell, hogy megint nem sikerült értékesíteni! Szó mi szó, érdekes 85 perces mérkőzés volt, de nem hiába keltünk fel, ma is tanultunk valamit a Tanár Úrtól, hiába hétvége volt! Megyünk tovább! Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-09.jpg"
+   }
   },
   {
    "fordulo": 10,
@@ -1005,7 +1054,13 @@
      "be": "Rontó Krisztián",
      "ki": "Szűcs Péter"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-10-27",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Igazságos döntetlen, erős 0:0, de lehetett volna 4-4 is! Mádi barátaink ránk is ijesztettek az első 20 percben, főleg Gombi és Buga! De Japán villant és Petikénk is ziccert hibázott, így máris egalizálódtak a helyzetek, sajnos ugyanúgy, mint a sérülések! Ritkán látni ilyet, hogy a bemelegítésnél itt is, ott is megsérül egy játékos, majd 15 perc elteltével megint egy-egy, később ugyanez a szituáció! Mindkét csapat csak a sérülések miatt cserél, szinte frissítésre és taktikai változtatásokra alig maradt valami!\n\nKét jó csapat, jó mérkőzés, megye 2-es átlagon felüli iram, helyzet itt is, ott is, nagyon jó pálya. Sajnos amit mindenki várt, a GÓL, az most elmaradt! Nincs ok elkeseredésre, megyünk tovább és csináljuk! Nagyon szépen köszönjük a vendéglátást, ez így már lassan hagyomány! Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-10.jpg"
+   }
   },
   {
    "fordulo": 11,
@@ -1068,7 +1123,13 @@
      "be": "Mátyus Dávid Bendegúz",
      "ki": "Szabó István Krisztián"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-11-03",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Testközelből láthattuk, milyen a foci örök törvénye: kihagyod a sok helyzetet és az ellenfél szinte a semmiből rúg két gólt, amivel elveszted a mérkőzést! Szerencsénk volt, sajnos majdnem úgy jártunk, mint november 1-jén a gyertya! „Leégtünk hazai pályán”, mert ha a nagyon jól játszó Encs berúgja a helyzeteit, sima vendég a meccs!\n\nDe nekünk is lehet szerencsénk, most elégedettek vagyunk a helyzetkihasználással, 3-ból kettő, ez is 3 pont! Vasárnap irány Ladány! Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-11.jpg"
+   }
   },
   {
    "fordulo": 12,
@@ -1164,7 +1225,13 @@
      "be": "Mátyus Dávid Bendegúz",
      "ki": "Németh Mihály István"
     }
-   ]
+   ],
+   "ertekeles": {
+    "datum": "2026-11-10",
+    "szerzo": "Becánics Zsolt, csapatvezető",
+    "szoveg": "Olyan mérkőzést kaptunk vissza, amit vártunk! Harcos, küzdelmes volt az utolsó utáni percig! Meg tudtuk szerezni a vezetést, de utána ziccerek maradtak ki, így sajnos nem tudtuk lezárni a találkozót, végig nyílt sisakos maradt. A győzelem íze és a 3 pont a lényeg!\n\nA következő hétvégén hazai pályán, rangadóval zárjuk az őszi szezont, várjuk a Pácin csapatát! Hajrá Harkány!",
+    "kep": "assets/ertekelesek/fordulo-12.jpg"
+   }
   },
   {
    "fordulo": 13,
@@ -1279,5 +1346,12 @@
    "vendeg": "Taktaharkányi SE",
    "helyszin": "Pácin Sportpálya"
   }
- ]
+ ],
+ "szezon_ertekeles": {
+  "cim": "Az őszi szezon értékelése",
+  "datum": "2026-12-10",
+  "szerzo": "Becánics Zsolt, csapatvezető",
+  "kep": "assets/ertekelesek/oszi-szezon-ertekeles.jpg",
+  "szoveg": "A nyári szünet közben jött meg az étvágyunk, így szétnéztünk az átigazolási piacon! Sajnos volt távozónk is, ezért igazolnunk mindenféleképpen kellett! A megfelelő embereket megtaláltuk a hiányzó posztokra, így jöhetett a felkészülés! Volt bőven edzőmérkőzésünk, ahol a pozitív és negatív dolgok is előjöttek, ez alapján tudtunk javítani a bajnokikra!\n\nAz őszi szezon jól indult és jól zárult a pontok tekintetében, sajnos azonban negatív dolog, hogy egy kezdőcsapatra való sérültet szedtünk össze a végére! Tavaszra reméljük, mindenki felépül, és várjuk a jobb folytatást! Így is jár a fiúknak a gratuláció és a megérdemelt pihenés, nemsokára úgyis találkozunk. Hajrá Harkány!"
+ }
 }

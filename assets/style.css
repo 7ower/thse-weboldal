@@ -63,5 +63,12 @@
 .mrow .match{display:flex;flex-direction:column;align-items:flex-start}.mrow summary .mr-round b{font-size:1.15rem}.mrow summary .mr-round span{display:none}}
 .mrow summary .mr-date .small{font-weight:500}
 .forras{display:none!important}
-.md-review{margin:0 0 1.2rem;background:linear-gradient(180deg,#fbf7ee,#fff);border:1px solid #eadfc6;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:1rem 1.2rem}.md-review-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.6rem}.md-review p{margin:0 0 .7em;line-height:1.7}.md-review p:last-child{margin-bottom:0}.md-review img{border-radius:10px;margin-top:.8rem;max-height:420px;object-fit:cover}
 .rv-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--gold);margin-left:.4rem;vertical-align:middle}
+.review{display:grid;grid-template-columns:1fr;gap:1.4rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;margin:0 0 1.2rem;box-shadow:0 10px 30px #2a1d240d}.review.has-img{grid-template-columns:minmax(180px,260px) minmax(0,1fr);align-items:start}
+.review-img{display:block;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #0003;transition:transform .2s}.review-img:hover{transform:translateY(-2px)}.review-img img{width:100%;display:block}
+.review-body{display:flex;flex-direction:column;gap:.8rem;min-width:0}.review blockquote{margin:0;position:relative;padding-left:1.1rem;border-left:3px solid var(--gold);font-size:1.02rem;line-height:1.75}.review blockquote p{margin:0 0 .8em}.review blockquote p:last-child{margin:0}
+.review-by{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline;font-size:.9rem}.review-by b{color:var(--red-dark)}.review-by span{color:var(--muted)}
+.md-body .review{box-shadow:none;background:#fbf8f3;border-color:#ece3d6}
+.md-poster{margin:0 0 1rem;max-width:260px}.md-poster img{border-radius:12px;box-shadow:0 8px 24px #0003}
+.mr-rv{display:table;margin-top:.25rem;background:#f7efdc;color:#6b5414;border-radius:99px;padding:0 .45rem;font-size:.7rem;font-weight:800}
+@media(max-width:680px){.review.has-img{grid-template-columns:1fr}.review-img{max-width:240px}.review{padding:1rem}}

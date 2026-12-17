@@ -48,6 +48,14 @@
     }).join('');
   }
 
+  function review(r, title) {
+    return '<section class="review' + (r.kep ? ' has-img' : '') + '">' +
+      (r.kep ? '<a class="review-img" href="' + esc(r.kep) + '" target="_blank" rel="noopener"><img src="' + esc(r.kep) + '" alt="' + esc(title) + ' – ' + esc(r.szerzo || '') + '" loading="lazy"></a>' : '') +
+      '<div class="review-body"><div class="ov-label">' + esc(title) + '</div><blockquote>' +
+      String(r.szoveg).split(/\n{2,}/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</blockquote>' +
+      '<div class="review-by">' + (r.szerzo ? '<b>' + esc(r.szerzo) + '</b>' : '') + (r.datum ? '<span>' + fmtShort(r.datum) + '</span>' : '') + '</div></div></section>';
+  }
+
   function details(m) {
     var res = result(m);
     var info = [];
@@ -58,11 +66,8 @@
     var html = '<div class="md-body">';
     html += '<dl class="md-info">' + info.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
     if (m.megjegyzes) html += '<p class="md-note">' + esc(m.megjegyzes) + '</p>';
-    if (m.ertekeles && m.ertekeles.szoveg) {
-      html += '<blockquote class="md-review"><div class="md-review-head"><span class="ov-label">Mérkőzés értékelése</span>' + (m.ertekeles.datum ? '<span class="small">' + fmtShort(m.ertekeles.datum) + '</span>' : '') + '</div>' +
-        String(m.ertekeles.szoveg).split(/\n{2,}/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') +
-        (m.ertekeles.kep ? '<img src="' + esc(m.ertekeles.kep) + '" alt="" loading="lazy">' : '') + '</blockquote>';
-    }
+    if (m.kep && !(m.ertekeles && m.ertekeles.szoveg)) html += '<figure class="md-poster"><img src="' + esc(m.kep) + '" alt="" loading="lazy"></figure>';
+    if (m.ertekeles && m.ertekeles.szoveg) html += review(m.ertekeles, 'Mérkőzés értékelése');
     var ev = events(m);
     if (ev) {
       html += '<div class="md-block"><h4>Gólok és lapok</h4><div class="ev-head"><span>' + esc(m.hazai) + '</span><span>' + esc(m.vendeg) + '</span></div><ol class="evlist">' + ev + '</ol></div>';
@@ -91,7 +96,7 @@
     var badge = res ? '<span class="rbadge ' + res.r + '" title="' + RLABEL[res.r] + '">' + RSHORT[res.r] + '</span>' : '<span class="rbadge next" title="Hátralévő">–</span>';
     return '<details class="mrow' + (res ? ' played r-' + res.r : ' upcoming') + '" id="fordulo-' + m.fordulo + '" data-item="' + (home(m) ? 'home' : 'away') + '" data-state="' + (res ? 'played' : 'upcoming') + '">' +
       '<summary><span class="mr-round"><b>' + m.fordulo + '.</b><span>forduló</span></span>' +
-      '<span class="mr-date">' + fmtShort(m.datum) + '<span class="small">' + (home(m) ? 'Hazai' : 'Idegenben') + '</span></span>' +
+      '<span class="mr-date">' + fmtShort(m.datum) + '<span class="small">' + (home(m) ? 'Hazai' : 'Idegenben') + (m.ertekeles && m.ertekeles.szoveg ? '<span class="mr-rv">értékelés</span>' : '') + '</span></span>' +
       '<span class="match">' + team(m.hazai) + mid + team(m.vendeg) + '</span>' + badge +
       '<span class="mr-toggle" aria-hidden="true"></span></summary>' + details(m) + '</details>';
   }
@@ -244,6 +249,8 @@
         var ov = document.querySelector('[data-overview]'), tb = document.querySelector('[data-table]');
         if (ov) renderOverview(ov, d, ms);
         if (tb) renderTable(tb, d);
+        var sr = document.querySelector('[data-season-review]');
+        if (sr && d.szezon_ertekeles && d.szezon_ertekeles.szoveg) { sr.innerHTML = '<div class="wrap">' + review(d.szezon_ertekeles, d.szezon_ertekeles.cim || 'Szezonértékelés') + '</div>'; sr.hidden = false; }
         renderList(list, ms);
         var root = document.querySelector('[data-match-root]') || document;
         setupFilters(root); setupCopy(root); openHash();
