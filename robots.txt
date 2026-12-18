@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /koszonjuk.html
+Disallow: /hamarosan.html
+
+Sitemap: https://taktaharkanyise.hu/sitemap.xml
