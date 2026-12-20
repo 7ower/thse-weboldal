@@ -3,19 +3,19 @@
  "ideny": "2026/27",
  "bajnoksag": "BAZ vármegyei II. osztály, Kelet",
  "csapat": "Taktaharkányi SE",
- "frissitve": "2026-12-17",
+ "frissitve": "2026-12-20",
  "tabella": {
-  "cim": "12. forduló utáni állás",
-  "megjegyzes": "Őszi zárás: a 13. forduló és a pótmérkőzések után az éllovas Erdőhorváti SC 37, a THSE 31, a Tokaj FC 28 ponttal áll; a csapat a második helyen telel.",
+  "cim": "13. forduló utáni állás",
+  "megjegyzes": "Őszi zárás: a THSE 31 ponttal a második helyen telel, egy mérkőzéssel kevesebbet játszva; a 13. fordulós THSE–Pácin SE mérkőzést 2027. február 28-án pótolják.",
   "sorok": [
    {
     "csapat": "Erdőhorváti SC",
-    "m": 12,
-    "gy": 11,
+    "m": 13,
+    "gy": 12,
     "d": 1,
     "v": 0,
-    "golok": "44-7",
-    "p": 34
+    "golok": "46-7",
+    "p": 37
    },
    {
     "csapat": "Taktaharkányi SE",
@@ -28,12 +28,12 @@
    },
    {
     "csapat": "Tokaj FC",
-    "m": 11,
-    "gy": 7,
-    "d": 3,
+    "m": 13,
+    "gy": 8,
+    "d": 4,
     "v": 1,
-    "golok": "43-12",
-    "p": 24
+    "golok": "51-14",
+    "p": 28
    },
    {
     "csapat": "Pácin SE",
@@ -55,83 +55,83 @@
    },
    {
     "csapat": "Pálháza FC",
-    "m": 10,
-    "gy": 5,
-    "d": 1,
-    "v": 4,
-    "golok": "37-22",
-    "p": 16
-   },
-   {
-    "csapat": "Tiszaladány KSIE",
-    "m": 11,
-    "gy": 5,
+    "m": 12,
+    "gy": 6,
     "d": 1,
     "v": 5,
-    "golok": "41-30",
-    "p": 16
+    "golok": "42-27",
+    "p": 19
    },
    {
     "csapat": "RSE II. Encs",
-    "m": 12,
-    "gy": 4,
+    "m": 13,
+    "gy": 5,
     "d": 4,
     "v": 4,
-    "golok": "29-26",
+    "golok": "37-26",
+    "p": 19
+   },
+   {
+    "csapat": "Tiszaladány KSIE",
+    "m": 12,
+    "gy": 5,
+    "d": 1,
+    "v": 6,
+    "golok": "44-35",
     "p": 16
    },
    {
     "csapat": "Ináncs KSE",
-    "m": 12,
+    "m": 13,
     "gy": 4,
-    "d": 3,
+    "d": 4,
     "v": 5,
-    "golok": "28-34",
-    "p": 15
-   },
-   {
-    "csapat": "Taktaszada KSE",
-    "m": 12,
-    "gy": 3,
-    "d": 2,
-    "v": 7,
-    "golok": "31-38",
-    "p": 11
+    "golok": "31-37",
+    "p": 16
    },
    {
     "csapat": "Garadna-Talentum SC",
-    "m": 12,
+    "m": 13,
+    "gy": 3,
+    "d": 3,
+    "v": 7,
+    "golok": "28-40",
+    "p": 12
+   },
+   {
+    "csapat": "Taktaszada KSE",
+    "m": 13,
     "gy": 3,
     "d": 2,
-    "v": 7,
-    "golok": "25-37",
+    "v": 8,
+    "golok": "31-44",
     "p": 11
    },
    {
+    "csapat": "Telkibánya",
+    "m": 13,
+    "gy": 2,
+    "d": 4,
+    "v": 7,
+    "golok": "22-42",
+    "p": 10
+   },
+   {
     "csapat": "Gönc VSE",
-    "m": 12,
+    "m": 13,
     "gy": 2,
     "d": 2,
-    "v": 8,
-    "golok": "27-56",
+    "v": 9,
+    "golok": "27-64",
     "p": 8
    },
    {
-    "csapat": "Telkibánya",
-    "m": 11,
-    "gy": 1,
-    "d": 3,
-    "v": 7,
-    "golok": "15-39",
-    "p": 6
-   },
-   {
     "csapat": "Karcsa LSE",
-    "m": 12,
+    "m": 13,
     "gy": 0,
     "d": 0,
-    "v": 12,
-    "golok": "16-102",
+    "v": 13,
+    "golok": "17-107",
     "p": 0
    }
   ]
