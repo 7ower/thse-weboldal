@@ -43,13 +43,13 @@
       "highlight": false
     },
     {
-      "active": true,
+      "active": false,
       "title": "Hamarosan",
       "url": "hamarosan.html",
       "highlight": true
     },
     {
-      "active": false,
+      "active": true,
       "title": "VI. Sportbál",
       "url": "sportbal.html",
       "highlight": true
