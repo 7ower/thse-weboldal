@@ -57,7 +57,7 @@
     if (!f || f.active === false) { box.hidden = true; return; }
     var facts = (f.facts || []).filter(function (x) { return x && (x.label || x.value); });
     box.innerHTML =
-      '<div class="wrap"><div class="sectionhead"><div><div class="eyebrow">Friss</div><h2 id="aktualis">' + esc(f.section_title || 'Aktuális hírek') + '</h2></div></div>' +
+      '<div class="wrap"><div class="hs-head"><h2 id="aktualis">' + esc(f.section_title || 'Aktuális hírek') + '</h2></div>' +
       '<article class="balcard"><div class="balcard-text">' +
       (f.tag ? '<span class="baltag">' + esc(f.tag) + '</span>' : '') +
       '<h3>' + esc(f.title) + '</h3>' + textToHtml(f.text) +
