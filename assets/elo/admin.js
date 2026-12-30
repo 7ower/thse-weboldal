@@ -145,23 +145,24 @@
       '<div class="em-tobbi"><button type="button" class="eb" data-uj="csere" data-cs="thse">Csere</button><button type="button" class="eb" data-uj="sarga" data-cs="thse"><i></i>Sárga</button><button type="button" class="eb" data-uj="piros" data-cs="thse"><i class="p"></i>Piros</button>' +
       '<button type="button" class="eb" data-uj="ziccer" data-cs="thse">Helyzet</button><button type="button" class="eb" data-uj="vedes" data-cs="thse">Védés</button><button type="button" class="eb" data-uj="komment">Szöveg</button></div>' : '';
     fo.innerHTML = '<section class="em-tabla"><div class="em-ora"></div><div class="em-allas"><span class="' + (hz ? 'us' : '') + '">' + esc(m.hazai) + '</span><b>' + a.h + '–' + a.v + '</b><span class="' + (hz ? '' : 'us') + '">' + esc(m.vendeg) + '</span></div>' +
+        (jatek ? '<button type="button" class="em-igazit" data-oralap>Óra igazítása</button>' : '') +
         '<p class="em-lat">' + (m.lathato ? 'Látszik a weboldalon' : 'Nem látszik a weboldalon, csak a saját linkjén') + ' · <a href="' + esc(E.link('elo.html?m=' + m.id)) + '" target="_blank">Megnézem</a></p></section>' +
-      (fgomb ? '<button type="button" class="eb teli ' + fgomb[1] + '" id="fazis">' + fgomb[0] + '</button>' : '') + gombok +
+      (fgomb ? '<button type="button" class="eb teli ' + fgomb[1] + '" id="fazis">' + fgomb[0] + '</button>' : '') +
+      (m.fazis === 'elott' || m.fazis === 'szunet' ? '<button type="button" class="eb teli" data-oralap style="margin-top:.6rem">' + (m.fazis === 'elott' ? 'Már elkezdődött, beállítom az órát' : 'Már megy a második félidő, beállítom az órát') + '</button>' : '') + gombok +
       '<div class="em-sor" style="margin-top:.8rem"><button type="button" class="eb" id="kezdo">Kezdőcsapat' + (m.kezdo.length ? ' (' + m.kezdo.length + ')' : '') + '</button><button type="button" class="eb" id="kepek">Kép Facebookra</button></div>' +
       '<h2>Események</h2>' + (m.fazis === 'elott' ? '<p class="halk">A kezdő sípszó után itt lesznek az események. Előtte add meg a kezdőcsapatot, és akkor a góloknál elég a névre koppintani.</p>' :
         '<ol class="em-lista">' + E.idovonal(m).reverse().map(function (e) {
           if (e.tipus === 'fazis') return '<li class="em-fazis">' + esc(e.szoveg) + (e.allas ? ' ' + e.allas : '') + '</li>';
           var l = leiras(e); return '<li><button type="button" data-szerk="' + e.id + '"><b>' + E.percSzoveg(e) + '</b><span>' + esc(l[0]) + '<small>' + esc(l[1]) + '</small></span><em>' + (e.allas || 'Javítás') + '</em></button></li>';
         }).join('') + '</ol>') +
-      '<details><summary>Óra és beállítások</summary><div>' + (E.fut(m) ? '<p class="halk">Ha a pályán más percnél tartanak, itt igazítsd az órát.</p><div class="em-sor"><button type="button" class="eb" data-ora="-1">−1 perc</button><button type="button" class="eb" data-ora="1">+1 perc</button></div>' : '') +
-        '<div class="em-sor" style="margin-top:.7rem"><button type="button" class="eb" id="adatlap">Meccs adatai</button>' + (m.fazis !== 'elott' ? '<button type="button" class="eb" id="vissza-f">Vissza: ' + { '1': 'még nem kezdődött el', szunet: 'tart az első félidő', '2': 'szünet', vege: 'még tart a meccs' }[m.fazis] + '</button>' : '') +
+      '<details><summary>Beállítások</summary><div>' + '<div class="em-sor"><button type="button" class="eb" id="adatlap">Meccs adatai</button>' + (m.fazis !== 'elott' ? '<button type="button" class="eb" id="vissza-f">Vissza: ' + { '1': 'még nem kezdődött el', szunet: 'tart az első félidő', '2': 'szünet', vege: 'még tart a meccs' }[m.fazis] + '</button>' : '') +
         '<a class="eb" target="_blank" href="' + esc(E.link('elo.html?m=' + m.id + '&tabla')) + '">Eredményjelző kivetítőre</a><button type="button" class="eb" id="szoveg">Összefoglaló másolása</button><button type="button" class="eb piros" id="mtorol">Meccs törlése</button></div></div></details>';
     $$('details', fo).forEach(function (d, i) { d.open = !!nyitva[i]; });
     ora();
     if (fgomb) $('#fazis').onclick = fazisLep;
     $$('[data-uj]').forEach(function (b) { b.onclick = function () { ujEsemeny(b.dataset.uj, b.dataset.cs || null); }; });
-    $$('[data-szerk]').forEach(function (b) { b.onclick = function () { var e = m.esemenyek.filter(function (x) { return x.id === b.dataset.szerk; })[0]; if (e) esemenyLap(Object.assign({}, e), false); }; });
-    $$('[data-ora]').forEach(function (b) { b.onclick = function () { var k = m.fazis === '1' ? 'f1_kezdet' : 'f2_kezdet', d = {}; d[k] = iso(Math.min(Date.parse(m[k]) - b.dataset.ora * 60000, E.most())); modosit(d); ora(); }; });
+    $$('[data-szerk]').forEach(function (b) { b.onclick = function () { var e = m.esemenyek.filter(function (x) { return x.id === b.dataset.szerk; })[0]; if (e) { percNyitva = false; esemenyLap(Object.assign({}, e), false); } }; });
+    $$('[data-oralap]').forEach(function (b) { b.onclick = function () { oraLap(m.fazis === 'elott' || m.fazis === '1' ? '1' : '2'); }; });
     $('#kezdo').onclick = kezdoLap; $('#kepek').onclick = function () { kepLap(); }; $('#adatlap').onclick = function () { ujLap(false); };
     if ($('#vissza-f')) $('#vissza-f').onclick = function () { modosit({ '1': { fazis: 'elott', f1_kezdet: null }, szunet: { fazis: '1' }, '2': { fazis: 'szunet', f2_kezdet: null }, vege: { fazis: '2', vege_ido: null } }[m.fazis]); rajzol(); };
     $('#szoveg').onclick = function () { masol(osszefoglalo()); };
@@ -178,10 +179,51 @@
   }
   $('#vissza').onclick = function () { zarLap(); lista(); };
 
+  /* ---------- Óra beállítása visszamenőleg: hol tart most a meccs, vagy hánykor kezdődött a félidő ---------- */
+  function oraLap(fazis) {
+    var F = m.felido_perc || 45, ma = m.fazis === fazis ? E.perc(m) : null, alap = fazis === '2' ? F : 0;
+    var tart = ma ? ma.perc + ma.plusz : alap + 1; // a félidő elejétől folyamatosan számolt perc (45+2 = 47)
+    if (!ma && fazis === '1' && m.kezdes) { var k = Math.floor((E.most() - Date.parse(m.kezdes)) / 60000) + 1; if (k > 1 && k <= F) tart = k; }
+    var regi = tart, pad = function (n) { return ('0' + n).slice(-2); };
+    var kezdet = ma ? Date.parse(m[fazis === '1' ? 'f1_kezdet' : 'f2_kezdet']) : E.most() - (tart - alap - 1) * 60000;
+    var oraIr = function (t) { var d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+    var esemeny = ma ? m.esemenyek.filter(function (e) { return fazis === '1' ? e.perc <= F : e.perc > F; }) : [];
+    var f = lap('<div class="el-fej"><h2 id="lap-cim">Hol tart most a meccs?</h2></div><div class="chipek">' + [['1', '1. félidő'], ['szunet', 'Szünet'], ['2', '2. félidő']].map(function (x) { return '<button type="button" class="chip" data-hol="' + x[0] + '" aria-pressed="' + (x[0] === fazis) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      (fazis === 'szunet' ? '<p class="halk">A weboldalon félidő látszik, amíg el nem indítod a második félidőt.</p>' :
+        '<div class="ea-ketto"><label>Hányadik perc megy?<input type="number" name="perc" inputmode="numeric" value="' + tart + '"></label><label>' + (fazis === '1' ? 'Mikor kezdődött?' : 'Mikor indult?') + '<input type="time" name="ido" value="' + oraIr(kezdet) + '"></label></div>' +
+        '<p class="halk">Elég az egyiket megadni, a másik igazodik hozzá. Az óra innen megy tovább.</p>' +
+        (esemeny.length ? '<label class="ea-kapcs"><input type="checkbox" name="tol" checked><span>Az ebben a félidőben eddig rögzített események percét is igazítsa hozzá (' + esemeny.length + ')</span></label>' : '')) + alj('Beállítás'));
+    $$('[data-hol]', f).forEach(function (b) { b.onclick = function () { oraLap(b.dataset.hol); }; });
+    if (f.perc) {
+      f.perc.oninput = function () { tart = Math.floor(+f.perc.value) || 0; if (tart > alap) { kezdet = E.most() - (tart - alap - 1) * 60000; f.ido.value = oraIr(kezdet); } };
+      f.ido.oninput = function () {
+        if (!f.ido.value) return;
+        var t = f.ido.value.split(':'), d = new Date(E.most()); d.setHours(+t[0], +t[1], 0, 0);
+        kezdet = d.getTime(); tart = alap + Math.floor((E.most() - kezdet) / 60000) + 1; f.perc.value = tart > alap ? tart : '';
+      };
+    }
+    f.onsubmit = function (ev) {
+      ev.preventDefault(); var most = E.most(), d;
+      if (fazis === 'szunet') d = { fazis: 'szunet', f1_kezdet: m.f1_kezdet || iso(most - (F + 1) * 60000), f2_kezdet: null };
+      else {
+        if (tart <= alap || kezdet > most) { toast(fazis === '1' ? 'A kezdés nem lehet a jövőben.' : 'A második félidő a ' + (F + 1) + '. perctől megy, és nem kezdődhet a jövőben.'); return; }
+        if (tart > alap + F + 30) { toast('Így már ' + (tart - alap) + ' perce menne a félidő. Nézd meg a megadott időt.'); return; }
+        if (tart === regi && ma) { zarLap(); return; }
+        if (fazis === '1') d = { fazis: '1', f1_kezdet: iso(kezdet), f2_kezdet: null };
+        else d = { fazis: '2', f2_kezdet: iso(kezdet), f1_kezdet: m.f1_kezdet && Date.parse(m.f1_kezdet) < kezdet ? m.f1_kezdet : iso(kezdet - (F + 15) * 60000) };
+      }
+      var tol = f.tol && f.tol.checked ? tart - regi : 0;
+      modosit(d);
+      if (tol) esemeny.forEach(function (e) { esemenyMent(Object.assign({}, e, percre(Math.max(alap + 1, e.perc + e.plusz + tol), alap + F))); });
+      zarLap(); rajzol(); toast(fazis === 'szunet' ? 'Félidő' : 'Az óra beállítva: ' + E.oraSzoveg(m));
+    };
+  }
+  function percre(p, hatar) { return p > hatar ? { perc: hatar, plusz: Math.min(30, p - hatar) } : { perc: p, plusz: 0 }; }
+
   /* ---------- Alulról nyíló lap ---------- */
   function alj(ok, masik) { return '<div class="el-alj"><button type="button" class="eb" data-zar>Mégse</button>' + (masik || '') + '<button class="eb arany">' + ok + '</button></div>'; }
   function lap(html) {
-    if (lapEl.hidden) zarhato = document.activeElement;
+    if (lapEl.hidden) { zarhato = document.activeElement; $('#toast').classList.remove('on'); }
     var f = $('.ea-lap-test', lapEl), g = f.scrollTop, volt = !lapEl.hidden; f.onsubmit = null; f.innerHTML = html; lapEl.hidden = false; f.scrollTop = volt ? g : 0; document.body.style.overflow = 'hidden';
     if (!volt) { f.tabIndex = -1; f.focus({ preventScroll: true }); }
     return f;
@@ -192,7 +234,9 @@
   function kerdez(cim, sz, ok, f) { var l = lap('<div class="el-fej"><h2 id="lap-cim">' + esc(cim) + '</h2></div><p>' + esc(sz) + '</p>' + alj(esc(ok))); l.onsubmit = function (e) { e.preventDefault(); zarLap(); f(); }; }
 
   /* ---------- Események felvitele ---------- */
+  var percNyitva = false; // látszik-e a kézi percmegadás
   function ujEsemeny(tipus, cs) {
+    percNyitva = m.fazis === 'vege'; // a lefújás után csak utólagos bejegyzés lehet
     var p = E.perc(m); // a perc a gomb megnyomásakor rögzül, nem a mentéskor
     esemenyLap({ id: E.uuid(), tipus: tipus, csapat: cs, jatekos: '', jatekos2: '', perc: p.perc, plusz: p.plusz, ongol: false, bunteto: false, szoveg: '', ido: iso() }, true);
   }
@@ -201,8 +245,10 @@
     var ki = l.slice(); if (e[mezo] && ki.indexOf(e[mezo]) < 0) ki.push(e[mezo]);
     return '<div class="chipek">' + ki.map(function (n) { return '<button type="button" class="chip' + (halvany && halvany.indexOf(n) >= 0 ? ' halv' : '') + '" data-mezo="' + mezo + '" data-nev="' + esc(n) + '" aria-pressed="' + (e[mezo] === n) + '">' + esc(n) + '</button>'; }).join('') + '<button type="button" class="chip" data-mas="' + mezo + '">Más név…</button></div>';
   }
+  /* Kik voltak a pályán az esemény percében (utólagos bejegyzésnél a későbbi cserék nem számítanak) */
+  function akkori(e) { return E.palyan(Object.assign({}, m, { esemenyek: m.esemenyek.filter(function (x) { return x.id !== e.id && x.perc * 100 + x.plusz <= e.perc * 100 + e.plusz; }) })); }
   function esemenyLap(e, uj) {
-    var mi = e.csapat === 'thse', P = E.palyan(Object.assign({}, m, { esemenyek: m.esemenyek.filter(function (x) { return x.id !== e.id; }) })), t = e.tipus;
+    var mi = e.csapat === 'thse', P = akkori(e), t = e.tipus;
     // korábbi esemény javításakor a teljes keret választható
     var palya = P.palya.length ? P.palya : keret, pad = P.pad.length ? P.pad : keret.filter(function (n) { return P.palya.indexOf(n) < 0; });
     if (!uj) palya = palya.concat(m.kezdo.filter(function (n) { return palya.indexOf(n) < 0; }));
@@ -224,20 +270,38 @@
     if (t === 'komment') h += '<div class="chipek">' + KESZ.map(function (k) { return '<button type="button" class="chip" data-kesz="' + esc(k) + '">' + esc(k) + '</button>'; }).join('') + '</div>';
     h += '<label>' + (t === 'komment' ? 'Szöveg' : 'Megjegyzés (nem kötelező)') + '<textarea name="szoveg" maxlength="280" rows="2">' + esc(e.szoveg || '') + '</textarea></label>';
     var ok = !uj ? 'Mentés' : t === 'gol' && mi && !e.jatekos && !e.ongol ? 'Gól, a nevet később' : t === 'gol' ? 'Gól!' : 'Mehet';
-    var f = lap('<div class="el-fej"><h2 id="lap-cim">' + (helyzet ? 'Helyzet' : t === 'komment' ? 'Szöveg' : E.CIMKE[t]) + '</h2><div class="el-perc"><button type="button" class="eb" data-p="-1" aria-label="Egy perccel korábban">−</button><output>' + E.percSzoveg(e) + '</output><button type="button" class="eb" data-p="1" aria-label="Egy perccel később">+</button></div></div>' + h +
+    var f = lap('<div class="el-fej"><h2 id="lap-cim">' + (helyzet ? 'Helyzet' : t === 'komment' ? 'Szöveg' : E.CIMKE[t]) + '</h2><div class="el-perc"><button type="button" class="eb" data-p="-1" aria-label="Egy perccel korábban">−</button><output>' + E.percSzoveg(e) + '</output><button type="button" class="eb" data-p="1" aria-label="Egy perccel később">+</button></div></div>' +
+      (percNyitva ? '<div class="ea-ketto"><label>Hányadik percben?<input type="number" name="ujperc" inputmode="numeric" value="' + e.perc + '"></label><label>Hosszabbítás (+ perc)<input type="number" name="ujplusz" inputmode="numeric" value="' + (e.plusz || '') + '" placeholder="0"></label></div>' :
+        '<button type="button" class="eb teli el-korabban" data-korabban>' + (uj ? 'Korábban történt, beírom a percet' : 'Perc módosítása') + '</button>') + h +
       (!uj && t === 'gol' ? '<button type="button" class="eb teli" data-kep style="margin-bottom:.8rem">Gólkép Facebookra</button>' : '') + alj(ok, uj ? '' : '<button type="button" class="eb piros" data-torol>Törlés</button>'));
     var ujra = function () { esemenyLap(e, uj); };
-    $$('input,textarea', f).forEach(function (i) { i.oninput = function () { e[i.name] = i.value; }; });
+    if ($('[data-korabban]', f)) $('[data-korabban]', f).onclick = function () { percNyitva = true; ujra(); f.ujperc.focus(); f.ujperc.select(); };
+    if (f.ujperc) {
+      f.ujperc.oninput = f.ujplusz.oninput = function () {
+        var F = m.felido_perc || 45, p = Math.floor(+f.ujperc.value), x = Math.min(30, Math.max(0, Math.floor(+f.ujplusz.value) || 0));
+        if (!(p >= 1 && p <= 2 * F)) return;
+        e.perc = p; e.plusz = p === F || p === 2 * F ? x : 0; $('output', f).textContent = E.percSzoveg(e);
+      };
+      // ha a megadott percben mások voltak a pályán, a névsor is frissül (kis késéssel, hogy a közben megnyomott gomb is éljen)
+      f.ujperc.onchange = f.ujplusz.onchange = function () { var mezo = f.ujperc; setTimeout(function () { if (mezo.isConnected && !lapEl.hidden && String(akkori(e).palya) !== String(P.palya)) ujra(); }, 250); };
+    }
+    $$('input:not([type=number]),textarea', f).forEach(function (i) { i.oninput = function () { e[i.name] = i.value; }; });
     $$('[data-mezo]', f).forEach(function (b) { b.onclick = function () { var k = b.dataset.mezo; e[k] = e[k] === b.dataset.nev ? '' : b.dataset.nev; if (k === 'jatekos' && e.jatekos2 === e.jatekos) e.jatekos2 = ''; ujra(); }; });
     $$('[data-mas]', f).forEach(function (b) { b.onclick = function () { var k = b.dataset.mas, d = document.createElement('label'); d.innerHTML = 'Név<input maxlength="60" autocomplete="off">'; b.replaceWith(d); var i = $('input', d); i.focus(); i.oninput = function () { e[k] = i.value; }; i.onchange = function () { e[k] = i.value.trim(); }; }; });
     $$('[data-all]', f).forEach(function (b) { b.onclick = function () { if (b.dataset.all === 'csapat' && e.csapat !== b.dataset.ert) e.jatekos = e.jatekos2 = ''; e[b.dataset.all] = b.dataset.ert; ujra(); }; });
     $$('[data-kapcs]', f).forEach(function (b) { b.onclick = function () { var k = b.dataset.kapcs; e[k] = !e[k]; if (e[k]) { e[k === 'ongol' ? 'bunteto' : 'ongol'] = false; e.jatekos2 = ''; } if (k === 'ongol') e.jatekos = ''; ujra(); }; });
     $$('[data-kesz]', f).forEach(function (b) { b.onclick = function () { e.szoveg = b.dataset.kesz; f.requestSubmit ? f.requestSubmit() : f.onsubmit({ preventDefault: function () {} }); }; });
-    $$('[data-p]', f).forEach(function (b) { b.onclick = function () { leptet(e, +b.dataset.p); $('output', f).textContent = E.percSzoveg(e); }; });
+    $$('[data-p]', f).forEach(function (b) { b.onclick = function () { leptet(e, +b.dataset.p); $('output', f).textContent = E.percSzoveg(e); if (f.ujperc) { f.ujperc.value = e.perc; f.ujplusz.value = e.plusz || ''; } }; });
     if ($('[data-kep]', f)) $('[data-kep]', f).onclick = function () { kepLap('gol', e); };
     if ($('[data-torol]', f)) $('[data-torol]', f).onclick = function () { var regi = m.esemenyek.filter(function (x) { return x.id === e.id; })[0]; esemenyTorol(e.id); zarLap(); rajzol(); toast('Törölve', [['Visszavonás', function () { esemenyMent(regi); rajzol(); }]]); };
     f.onsubmit = function (ev) {
       ev.preventDefault();
+      if (f.ujperc) {
+        var FP = m.felido_perc || 45, up = +f.ujperc.value, ux = +f.ujplusz.value || 0, mst = E.perc(m);
+        if (!(up >= 1 && up <= 2 * FP)) { toast('A perc 1 és ' + 2 * FP + ' között lehet, a hosszabbítást külön add meg.'); return; }
+        if (ux && up !== FP && up !== 2 * FP) { toast('Hosszabbítás csak a ' + FP + '. vagy a ' + 2 * FP + '. perchez adható.'); return; }
+        if ((E.fut(m) && up * 100 + ux > mst.perc * 100 + mst.plusz) || (m.fazis === 'szunet' && up > FP)) { toast('Ez a perc még nem jött el. Ha az óra téves, előbb azt igazítsd meg.'); return; }
+      }
       ['jatekos', 'jatekos2', 'szoveg'].forEach(function (k) { e[k] = (e[k] || '').trim() || null; });
       if (t === 'komment' && !e.szoveg) { toast('Írj be valamit, vagy koppints egy kész mondatra.'); return; }
       if (t === 'csere' && mi && !(e.jatekos && e.jatekos2)) { toast('Válaszd ki, ki jön le és ki áll be.'); return; }

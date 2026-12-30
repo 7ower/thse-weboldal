@@ -35,7 +35,9 @@ A **Project URL** és a **Publishable key** kerül az `assets/elo/config.js` fá
 2. Koppints a meccsre, add meg a kezdőcsapatot. A meccs 24 órával a kezdés előtt jelenik meg az oldalon.
 3. **Kezdő sípszó**, közben gólok, lapok, cserék, majd **Félidő**, **Második félidő indítása**, **Lefújás**.
 4. Ha elrontottál valamit, koppints az eseményre, és javítsd vagy töröld.
-5. Ha elmegy a térerő, nyugodtan folytasd. A felület megjegyzi, és magától elküldi, amint van net.
+5. Kimaradt valami? Nyomd meg az esemény gombját utólag, és a **Korábban történt, beírom a percet** gombbal add meg, mikor volt.
+6. Későn indítanád az órát? **Már elkezdődött, beállítom az órát**, menet közben pedig **Óra igazítása**: megadhatod a percet vagy a kezdés idejét.
+7. Ha elmegy a térerő, nyugodtan folytasd. A felület megjegyzi, és magától elküldi, amint van net.
 
 Előtte próbáld ki a **Próbameccs** gombbal: az nem látszik a weboldalon, csak a saját linkjén.
 

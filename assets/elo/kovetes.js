@@ -44,6 +44,8 @@
       '<div class="wrap ek-torzs"><section class="ek-esem"><div class="ek-fej"><h2>Percről percre</h2><div class="ek-gombok"><button type="button" data-hang aria-pressed="false">Gólhang</button><button type="button" data-oszt>Megosztás</button></div></div><p class="ek-hiba" hidden>Megszakadt a kapcsolat, újrapróbáljuk…</p><ol class="ek-lista"></ol></section>' +
       '<aside class="ek-oldal"><div class="ek-szurk"><button type="button" data-szurk><span>Hajrá, Harkány!</span></button><p><b class="ek-szurk-n">0</b> buzdítás a pálya mellől és otthonról</p></div><section class="ek-stat" hidden></section><section class="ek-kezdo" hidden></section></aside></div>';
     $('[data-hang]').onclick = hangValt; $('[data-oszt]').onclick = oszt; $('[data-szurk]').onclick = szurkol;
+    // a ragadós állás teljesen takarja az oldal fejlécét
+    var fej = document.querySelector('.sitehead'); if (fej) $('.ek-ragad').style.setProperty('--fejlec', fej.offsetHeight + 'px');
     if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { var r = $('.ek-ragad'); if (r) r.classList.toggle('on', !l[0].isIntersecting); }, { rootMargin: '-20px 0px 0px' }).observe($('.ek-allas'));
   }
 
@@ -74,7 +76,7 @@
   function rajzol() {
     if (!$('.ek-tabla')) vaz();
     var a = E.allas(m), l = $('.ek-tabla');
-    l.dataset.fazis = m.fazis;
+    l.dataset.fazis = m.fazis; $('.ek-torzs').classList.toggle('elott', m.fazis === 'elott');
     $('.ek-csapat.h').classList.toggle('us', E.thseHazai(m)); $('.ek-csapat.v').classList.toggle('us', !E.thseHazai(m));
     $('.ek-csapat.h b').textContent = m.hazai; $('.ek-csapat.v b').textContent = m.vendeg;
     $('.ek-szam .h').textContent = m.fazis === 'elott' ? '' : a.h; $('.ek-szam .v').textContent = m.fazis === 'elott' ? '' : a.v;
