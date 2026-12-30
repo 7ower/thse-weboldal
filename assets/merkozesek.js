@@ -31,7 +31,7 @@
     var ev = [];
     (m.golok || []).forEach(function (g) { ev.push({ perc: g.perc, t: 'gol', j: g.jatekos, c: g.csapat, ongol: g.ongol }); });
     (m.lapok || []).forEach(function (l) { ev.push({ perc: l.perc, t: l.lap, j: l.jatekos, c: l.csapat }); });
-    ev.sort(function (a, b) { return a.perc - b.perc || (a.t === 'gol' ? -1 : 1); });
+    ev.sort(function (a, b) { return a.perc - b.perc || (b.t === 'gol') - (a.t === 'gol'); });
     var h = 0, a = 0, thseHome = home(m);
     return ev.map(function (e) {
       var side = (e.c === 'thse') === thseHome ? 'home' : 'away';
@@ -114,7 +114,7 @@
   function summary(ms) {
     var st = { m: 0, gy: 0, d: 0, v: 0, lg: 0, kg: 0 }, scorers = {};
     ms.forEach(function (m) {
-      var r = result(m); if (!r) return;
+      var r = result(m); if (!r || m.elobol) return; // az élő közvetítésből átvett eredmény a hivatalos adatig nem számít a mérlegbe
       st.m++; st[r.r]++; st.lg += r.our; st.kg += r.their;
       (m.golok || []).forEach(function (g) { if (g.csapat === 'thse' && !g.ongol) scorers[g.jatekos] = (scorers[g.jatekos] || 0) + 1; });
     });
@@ -360,12 +360,25 @@
       '<div class="stat"><b>' + st.gy + '</b><span>győzelem</span></div><div class="stat"><b>' + st.lg + '</b><span>szerzett gól</span></div>';
   }
 
+  /* A lefújt, de még hivatalos eredmény nélküli meccs adatai az élő közvetítésből (assets/elo) */
+  function eloEredmeny(d) {
+    var most = Date.now(), fuggo = (d.merkozesek || []).filter(function (m) { var o = dateObj(m.datum); return !score(m) && o && o <= most && most - o < 9 * 864e5; });
+    if (!window.ThseEloElso || !(fuggo.length || window.ThseElo.mod === 'demo')) return d;
+    return Promise.race([window.ThseEloElso, new Promise(function (ok) { setTimeout(function () { ok([]); }, 2500); })]).then(function (l) {
+      l.forEach(function (e) {
+        if (e.fazis !== 'vege' || !e.fordulo) return;
+        d.merkozesek = d.merkozesek.map(function (m) { return m.fordulo === e.fordulo && !score(m) && m.hazai === e.hazai && m.vendeg === e.vendeg ? window.ThseElo.jsonba(e, m) : m; });
+      });
+      return d;
+    });
+  }
+
   function run() {
     var list = document.querySelector('[data-matches]'), recent = document.querySelector('[data-recent]'), stat = document.querySelector('[data-statbar]');
     var next = document.querySelector('[data-next]'), fm = document.querySelector('[data-form]'), mini = document.querySelector('[data-minitable]');
     var single = document.querySelector('[data-match-single]');
     if (!list && !recent && !stat && !next && !single) return;
-    fetch('data/merkozesek.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch('data/merkozesek.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(eloEredmeny).then(function (d) {
       var ms = d.merkozesek || [];
       setupCalendar(ms);
       if (list) {
